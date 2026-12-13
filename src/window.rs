@@ -1096,10 +1096,7 @@ mod imp {
                     };
                     let this = this.imp();
 
-                    this.bottom_bar.set_reveal(true);
-                    if !this.search_button.is_active() {
-                        this.header_stack.set_visible(false);
-                    }
+                    // Win11 layout: keep the page title, no bottom tab bar
 
                     this.apps_page.collapse();
                     this.services_page.collapse();

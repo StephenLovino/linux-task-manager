@@ -27,7 +27,7 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
     default-height: 720;
     title: _("Task Manager");
     summary-mode: bind performance_page.summary-mode;
-    collapse-threshold: 1000;
+    collapse-threshold: 640;
 
     Adw.Breakpoint breakpoint {}
 
@@ -235,7 +235,7 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
               spacing: 16;
 
               Image {
-                icon-name: "emblem-system-symbolic";
+                icon-name: "application-x-addon-symbolic";
               }
 
               Label {
@@ -537,6 +537,8 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
 
             [bottom]
             Adw.ViewSwitcherBar bottom_bar {
+                // the Win11 rail is always there, so never show the narrow-window tab bar
+                visible: false;
                 stack: stack;
             }
         };

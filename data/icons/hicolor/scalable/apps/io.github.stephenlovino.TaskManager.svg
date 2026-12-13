@@ -1,38 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <!-- Task Manager (linux-task-manager) app icon. Original artwork, CC0. -->
+  <!-- Original Task Manager icon: rounded card with three layered activity waves -->
   <defs>
-    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2b3a55"/>
-      <stop offset="1" stop-color="#1a2335"/>
+    <clipPath id="card"><rect x="4" y="16" width="120" height="96" rx="12"/></clipPath>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1667c4"/><stop offset="1" stop-color="#0d4fa3"/>
     </linearGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#3a8ee6"/>
-      <stop offset="1" stop-color="#2fc3e8"/>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b9ae8"/><stop offset="1" stop-color="#1a7fd6"/>
     </linearGradient>
-    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4cc2ff"/>
-      <stop offset="1" stop-color="#5ee0c4"/>
+    <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6ecff"/><stop offset="1" stop-color="#7cc8f8"/>
     </linearGradient>
-    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4cc2ff" stop-opacity="0.45"/>
-      <stop offset="1" stop-color="#4cc2ff" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.35"/>
-    </filter>
   </defs>
-  <g filter="url(#shadow)">
-    <rect x="12" y="16" width="104" height="94" rx="14" fill="url(#body)"/>
-    <path d="M26 16h76a14 14 0 0 1 14 14v6H12v-6a14 14 0 0 1 14-14z" fill="url(#bar)"/>
+  <g clip-path="url(#card)">
+    <rect x="4" y="16" width="120" height="96" fill="url(#back)"/>
+    <path d="M4 58 C14 58 18 40 28 40 C38 40 40 62 50 66 C60 70 64 34 76 34 C88 34 90 54 100 54 C110 54 114 48 124 48 V112 H4 Z" fill="url(#mid)"/>
+    <path d="M4 82 C16 82 20 56 32 56 C44 56 46 84 56 86 C66 88 70 58 82 58 C94 58 96 76 108 76 C116 76 120 72 124 72 V112 H4 Z" fill="url(#front)"/>
   </g>
-  <circle cx="24" cy="26" r="3" fill="#ffffff" fill-opacity="0.85"/>
-  <circle cx="34" cy="26" r="3" fill="#ffffff" fill-opacity="0.55"/>
-  <!-- grid -->
-  <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
-    <path d="M22 56h84M22 74h84M22 92h84"/>
-    <path d="M43 44v58M64 44v58M85 44v58"/>
-  </g>
-  <!-- activity graph -->
-  <path d="M22 88 L36 84 L46 90 L56 66 L64 78 L74 52 L84 74 L94 64 L106 70 L106 100 L22 100 Z" fill="url(#fill)"/>
-  <path d="M22 88 L36 84 L46 90 L56 66 L64 78 L74 52 L84 74 L94 64 L106 70" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

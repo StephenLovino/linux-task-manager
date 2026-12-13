@@ -30,7 +30,7 @@ template $ProcessActionBar: Box {
 
     Button {
       action-name: "process.stop";
-      tooltip-text: _("Stop the selected app");
+      tooltip-text: _("End the selected task");
 
       child: Box {
         spacing: 5;
@@ -42,12 +42,14 @@ template $ProcessActionBar: Box {
         }
 
         Label stop_label {
-          label: _("Stop");
+          label: _("End task");
         }
       };
     }
 
     Button {
+      // Windows has no Force Stop button; force ending stays in the right-click menu
+      visible: false;
       action-name: "process.force-stop";
       tooltip-text: _("Force stop the selected app");
 
@@ -69,7 +71,7 @@ template $ProcessActionBar: Box {
 
   Button {
     action-name: "process.details";
-    tooltip-text: _("Show details of the selected app");
+    tooltip-text: _("Show the properties of the selected task");
 
     child: Box {
       spacing: 5;
@@ -81,7 +83,7 @@ template $ProcessActionBar: Box {
       }
 
       Label details_label {
-        label: _("Details");
+        label: _("Properties");
       }
     };
   }

@@ -56,7 +56,244 @@ template $PerformancePageGpu: Box {
     };
   }
 
+  // Windows 11 Task Manager GPU layout (fork): four engine graphs, then dedicated and shared memory
+  Box tm_gpu_graphs {
+    orientation: vertical;
+    spacing: 10;
+    margin-top: 7;
+    vexpand: true;
+
+    Grid {
+      column-spacing: 12;
+      row-spacing: 10;
+      column-homogeneous: true;
+      row-homogeneous: true;
+      vexpand: true;
+
+      Box {
+        layout {
+          column: '0';
+          row: '0';
+        }
+
+        orientation: vertical;
+        spacing: 3;
+
+        Box {
+          Label {
+            styles [
+              "caption",
+            ]
+
+            label: _("3D");
+            hexpand: true;
+            halign: start;
+          }
+
+          Label tm_3d_value {
+            styles [
+              "caption",
+            ]
+
+            label: "0%";
+          }
+        }
+
+        $GraphWidget tm_graph_3d {
+          vexpand: true;
+          hexpand: true;
+          width-request: 100;
+          height-request: 70;
+          base-color: bind template.base-color;
+          scroll: true;
+        }
+      }
+
+      Box {
+        layout {
+          column: '1';
+          row: '0';
+        }
+
+        orientation: vertical;
+        spacing: 3;
+
+        Box {
+          Label {
+            styles [
+              "caption",
+            ]
+
+            label: _("Power");
+            hexpand: true;
+            halign: start;
+          }
+
+          Label tm_memctl_value {
+            styles [
+              "caption",
+            ]
+
+            label: "0%";
+          }
+        }
+
+        $GraphWidget tm_graph_memctl {
+          vexpand: true;
+          hexpand: true;
+          width-request: 100;
+          height-request: 70;
+          base-color: bind template.base-color;
+          scroll: true;
+        }
+      }
+
+      Box {
+        layout {
+          column: '0';
+          row: '1';
+        }
+
+        orientation: vertical;
+        spacing: 3;
+
+        Box {
+          Label {
+            styles [
+              "caption",
+            ]
+
+            label: _("Video Encode");
+            hexpand: true;
+            halign: start;
+          }
+
+          Label tm_encode_value {
+            styles [
+              "caption",
+            ]
+
+            label: "0%";
+          }
+        }
+
+        $GraphWidget tm_graph_encode {
+          vexpand: true;
+          hexpand: true;
+          width-request: 100;
+          height-request: 70;
+          base-color: bind template.base-color;
+          scroll: true;
+        }
+      }
+
+      Box {
+        layout {
+          column: '1';
+          row: '1';
+        }
+
+        orientation: vertical;
+        spacing: 3;
+
+        Box {
+          Label {
+            styles [
+              "caption",
+            ]
+
+            label: _("Video Decode");
+            hexpand: true;
+            halign: start;
+          }
+
+          Label tm_decode_value {
+            styles [
+              "caption",
+            ]
+
+            label: "0%";
+          }
+        }
+
+        $GraphWidget tm_graph_decode {
+          vexpand: true;
+          hexpand: true;
+          width-request: 100;
+          height-request: 70;
+          base-color: bind template.base-color;
+          scroll: true;
+        }
+      }
+
+    }
+
+    Box {
+      orientation: vertical;
+      spacing: 3;
+
+      Box {
+        Label {
+          styles [
+            "caption",
+          ]
+
+          label: _("Dedicated GPU memory");
+          hexpand: true;
+          halign: start;
+        }
+
+        Label tm_dedicated_total {
+          styles [
+            "caption",
+          ]
+        }
+      }
+
+      $GraphWidget tm_graph_dedicated {
+        hexpand: true;
+        width-request: 100;
+        height-request: 64;
+        base-color: bind template.base-color;
+        scroll: true;
+      }
+    }
+
+    Box {
+      orientation: vertical;
+      spacing: 3;
+
+      Box {
+        Label {
+          styles [
+            "caption",
+          ]
+
+          label: _("Shared GPU memory");
+          hexpand: true;
+          halign: start;
+        }
+
+        Label tm_shared_total {
+          styles [
+            "caption",
+          ]
+        }
+      }
+
+      $GraphWidget tm_graph_shared {
+        hexpand: true;
+        width-request: 100;
+        height-request: 64;
+        base-color: bind template.base-color;
+        scroll: true;
+      }
+    }
+
+  }
+
   Box big_box {
+    visible: false;
     orientation: vertical;
     homogeneous: true;
     spacing: 10;

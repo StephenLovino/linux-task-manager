@@ -30,11 +30,11 @@
 
     <schema id="io.github.stephenlovino.TaskManager" path="/io/github/stephenlovino/TaskManager/">
         <key name="window-width" type="i">
-            <default>600</default>
+            <default>1100</default>
         </key>
 
         <key name="window-height" type="i">
-            <default>400</default>
+            <default>760</default>
         </key>
 
         <key name="is-maximized" type="b">

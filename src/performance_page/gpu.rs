@@ -98,6 +98,30 @@ mod imp {
         pub context_menu: TemplateChild<gtk::Popover>,
         #[template_child]
         pub graph_max_duration: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub tm_graph_3d: TemplateChild<GraphWidget>,
+        #[template_child]
+        pub tm_graph_memctl: TemplateChild<GraphWidget>,
+        #[template_child]
+        pub tm_graph_encode: TemplateChild<GraphWidget>,
+        #[template_child]
+        pub tm_graph_decode: TemplateChild<GraphWidget>,
+        #[template_child]
+        pub tm_graph_dedicated: TemplateChild<GraphWidget>,
+        #[template_child]
+        pub tm_graph_shared: TemplateChild<GraphWidget>,
+        #[template_child]
+        pub tm_3d_value: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub tm_memctl_value: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub tm_encode_value: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub tm_decode_value: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub tm_dedicated_total: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub tm_shared_total: TemplateChild<gtk::Label>,
 
         #[property(get = Self::name, set = Self::set_name, type = String)]
         name: RefCell<String>,
@@ -155,6 +179,18 @@ mod imp {
 
                 context_menu: Default::default(),
                 graph_max_duration: Default::default(),
+                tm_graph_3d: Default::default(),
+                tm_graph_memctl: Default::default(),
+                tm_graph_encode: Default::default(),
+                tm_graph_decode: Default::default(),
+                tm_graph_dedicated: Default::default(),
+                tm_graph_shared: Default::default(),
+                tm_3d_value: Default::default(),
+                tm_memctl_value: Default::default(),
+                tm_encode_value: Default::default(),
+                tm_decode_value: Default::default(),
+                tm_dedicated_total: Default::default(),
+                tm_shared_total: Default::default(),
 
                 name: RefCell::new(String::new()),
                 base_color: Cell::new(gtk::gdk::RGBA::new(0.0, 0.0, 0.0, 1.0)),
@@ -642,8 +678,67 @@ mod imp {
             this.update_pcie(gpu);
             this.update_middle_graph_total(this.graph_middle_idx.get());
             this.update_bottom_graph_total(this.graph_bottom_idx.get());
+            this.update_win11_graphs(gpu);
 
             true
+        }
+
+        /// Windows 11-style engine and memory graphs (percent scale; memory as % of its total).
+        fn update_win11_graphs(&self, gpu: &Gpu) {
+            fn pct(v: Option<f32>) -> f32 {
+                v.unwrap_or(0.).clamp(0., 100.)
+            }
+            let engines = [
+                (&self.tm_graph_3d, &self.tm_3d_value, gpu.utilization_percent),
+                (
+                    &self.tm_graph_memctl,
+                    &self.tm_memctl_value,
+                    // "Copy" engine has no Linux equivalent: show power draw as % of the limit instead
+                    match (gpu.power_draw_watts, gpu.max_power_draw_watts) {
+                        (Some(p), Some(m)) if m > 0. => Some(p * 100. / m),
+                        _ => None,
+                    },
+                ),
+                (&self.tm_graph_encode, &self.tm_encode_value, gpu.encoder_percent),
+                (&self.tm_graph_decode, &self.tm_decode_value, gpu.decoder_percent),
+            ];
+            for (graph, label, value) in engines {
+                graph.add_data_point(vec![vec![pct(value)]]);
+                label.set_text(&match value {
+                    Some(v) => format!("{:.0}%", v),
+                    None => "–".to_string(),
+                });
+            }
+
+            let memory = [
+                (
+                    &self.tm_graph_dedicated,
+                    &self.tm_dedicated_total,
+                    gpu.used_memory,
+                    gpu.total_memory,
+                ),
+                (
+                    &self.tm_graph_shared,
+                    &self.tm_shared_total,
+                    gpu.used_shared_memory,
+                    gpu.total_shared_memory,
+                ),
+            ];
+            // NVIDIA does not report shared (GTT) memory on Linux: hide that graph when it has no total
+            if let Some(shared_box) = self.tm_graph_shared.parent() {
+                shared_box.set_visible(gpu.total_shared_memory.map(|t| t > 0).unwrap_or(false));
+            }
+            for (graph, label, used, total) in memory {
+                let percent = match (used, total) {
+                    (Some(u), Some(t)) if t > 0 => u as f32 * 100. / t as f32,
+                    _ => 0.,
+                };
+                graph.add_data_point(vec![vec![percent.clamp(0., 100.)]]);
+                label.set_text(&match total {
+                    Some(t) => crate::to_human_readable_nice(t as f32, &DataType::MemoryBytes),
+                    None => String::new(),
+                });
+            }
         }
 
         pub(crate) fn update_animations(
@@ -653,6 +748,16 @@ mod imp {
             let this = this.imp();
 
             this.graph_utilization.update_animation(ticks);
+            for graph in [
+                &this.tm_graph_3d,
+                &this.tm_graph_memctl,
+                &this.tm_graph_encode,
+                &this.tm_graph_decode,
+                &this.tm_graph_dedicated,
+                &this.tm_graph_shared,
+            ] {
+                graph.update_animation(ticks);
+            }
             this.middle_graph.update_animation(ticks);
             this.bottom_graph.update_animation(ticks);
 
@@ -1304,6 +1409,18 @@ mod imp {
             let util = DatasetGroup::new();
             self.graph_utilization.add_dataset(util);
             self.graph_utilization.connect_to_settings(&settings);
+
+            for graph in [
+                &self.tm_graph_3d,
+                &self.tm_graph_memctl,
+                &self.tm_graph_encode,
+                &self.tm_graph_decode,
+                &self.tm_graph_dedicated,
+                &self.tm_graph_shared,
+            ] {
+                graph.add_dataset(DatasetGroup::new());
+                graph.connect_to_settings(&settings);
+            }
 
             let this = self.obj();
 

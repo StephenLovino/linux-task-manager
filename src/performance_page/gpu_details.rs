@@ -471,15 +471,15 @@ impl GpuDetails {
 
 impl GpuDetails {
     pub fn set_legend_clock_visible(&self, v: bool) {
-        self.imp().legend_clock.set_visible(v)
+        { let _ = v; self.imp().legend_clock.set_visible(false) }
     }
 
     pub fn set_legend_memory_visible(&self, v: bool) {
-        self.imp().legend_vram.set_visible(v)
+        { let _ = v; self.imp().legend_vram.set_visible(false) }
     }
 
     pub fn set_legend_enc_dec_visible(&self, v: bool) {
-        self.imp().legend_encode.set_visible(v)
+        { let _ = v; self.imp().legend_encode.set_visible(false) }
     }
 
     pub fn is_both_clocks_visible(&self) -> bool {
