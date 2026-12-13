@@ -60,6 +60,8 @@ mod imp {
 
         pub apps_section: RowModel,
         pub processes_section: RowModel,
+        /// full process tree, kept off screen: the Apps rows take their child rows from it
+        pub process_tree: gio::ListStore,
 
         pub root_process: Cell<u32>,
         pub running_apps: RefCell<HashMap<String, App>>,
@@ -93,6 +95,7 @@ mod imp {
                     .section_type(SectionType::SecondSection)
                     .build(),
 
+                process_tree: gio::ListStore::new::<RowModel>(),
                 root_process: Cell::new(1),
                 running_apps: RefCell::new(HashMap::new()),
 
@@ -311,10 +314,11 @@ impl AppsPage {
         let mut process_model_map = HashMap::new();
         let root_process = readings.running_processes.keys().min().unwrap_or(&1);
         if let Some(init) = readings.running_processes.get(root_process) {
+            // 1) the full tree (off screen), so app rows keep their expandable processes
             update_processes(
                 &readings.running_processes,
                 init.children.clone().drain(..).collect(),
-                &imp.processes_section.children(),
+                &imp.process_tree,
                 &imp.app_icons.borrow(),
                 &Default::default(),
                 imp.table_view.imp().use_merged_stats.get(),
@@ -322,6 +326,38 @@ impl AppsPage {
                 None,
                 &mut process_model_map,
             );
+
+            // 2) Windows-style "Background processes": one flat row per process that is not
+            //    part of an app, so a big process deep in the tree (e.g. a local AI engine)
+            //    sorts to the top
+            let app_pids: std::collections::HashSet<u32> = readings
+                .running_apps
+                .values()
+                .flat_map(|app| app.pids.iter().copied())
+                .collect();
+            let mut flat_pids = std::collections::HashSet::new();
+            let mut stack: Vec<u32> = init.children.clone();
+            while let Some(pid) = stack.pop() {
+                if app_pids.contains(&pid) || !flat_pids.insert(pid) {
+                    continue; // an app's whole subtree is shown under Apps
+                }
+                if let Some(p) = readings.running_processes.get(&pid) {
+                    stack.extend(p.children.iter().copied());
+                }
+            }
+            crate::table_view::set_flat_rows(true);
+            update_processes(
+                &readings.running_processes,
+                flat_pids,
+                &imp.processes_section.children(),
+                &imp.app_icons.borrow(),
+                &Default::default(),
+                imp.table_view.imp().use_merged_stats.get(),
+                SectionType::SecondSection,
+                None,
+                &mut HashMap::new(),
+            );
+            crate::table_view::set_flat_rows(false);
         }
         imp.root_process.set(*root_process);
 

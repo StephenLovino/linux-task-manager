@@ -80,6 +80,15 @@ pub fn update_apps(
     }
 }
 
+thread_local! {
+    static FLAT_ROWS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// While set, update_processes builds rows without child rows (Windows-style flat list).
+pub fn set_flat_rows(flat: bool) {
+    FLAT_ROWS.with(|f| f.set(flat));
+}
+
 pub fn update_processes(
     process_map: &HashMap<u32, Process>,
     pids: HashSet<u32>,
@@ -352,7 +361,12 @@ fn update_process(
 
     update_processes(
         process_map,
-        process.children.clone().drain(..).collect(),
+        // the flat Processes list (see apps_page) gets no child rows
+        if FLAT_ROWS.with(|f| f.get()) {
+            Default::default()
+        } else {
+            process.children.clone().drain(..).collect()
+        },
         &row_model.children(),
         app_icons,
         icon,
