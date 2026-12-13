@@ -26,6 +26,8 @@ A Windows 11 Task Manager-style system monitor for Linux (GTK 4 / libadwaita).
 ## Build and install (Flatpak)
 
 ```bash
+git clone https://github.com/StephenLovino/linux-task-manager.git
+cd linux-task-manager
 flatpak install flathub org.flatpak.Builder org.gnome.Sdk//50 org.gnome.Platform//50
 flatpak run org.flatpak.Builder --user --install --force-clean build-dir flatpak/io.github.stephenlovino.TaskManager.json
 flatpak run io.github.stephenlovino.TaskManager
