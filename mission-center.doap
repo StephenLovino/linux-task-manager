@@ -32,7 +32,7 @@
     </description>
 
     <homepage rdf:resource="https://missioncenter.io/"/>
-    <download-page rdf:resource="https://flathub.org/apps/io.missioncenter.MissionCenter"/>
+    <download-page rdf:resource="https://flathub.org/apps/io.github.stephenlovino.TaskManager"/>
     <bug-database rdf:resource="https://gitlab.com/mission-center-devs/mission-center/-/issues"/>
     <category rdf:resource="http://api.gnome.org/doap-extensions#desktop"/>
 

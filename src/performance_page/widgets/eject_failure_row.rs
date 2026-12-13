@@ -33,7 +33,7 @@ mod imp {
 
     #[derive(gtk::CompositeTemplate)]
     #[template(
-        resource = "/io/missioncenter/MissionCenter/ui/performance_page/disk_eject_failure_row.ui"
+        resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/disk_eject_failure_row.ui"
     )]
     pub struct EjectFailureRow {
         #[template_child]

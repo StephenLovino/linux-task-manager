@@ -267,7 +267,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::MissionCenterWindow)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/window.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/window.ui")]
     pub struct MissionCenterWindow {
         #[template_child]
         pub breakpoint: TemplateChild<adw::Breakpoint>,

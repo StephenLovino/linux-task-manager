@@ -1,4 +1,4 @@
-application_id = 'io.missioncenter.MissionCenter'
+application_id = 'io.github.stephenlovino.TaskManager'
 
 scalable_dir = join_paths('hicolor', 'scalable', 'apps')
 install_data(

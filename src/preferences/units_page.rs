@@ -30,7 +30,7 @@ mod imp {
     use super::*;
 
     #[derive(gtk::CompositeTemplate, Default)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/preferences/units_page.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/preferences/units_page.ui")]
     pub struct PreferencesUnitsPage {
         #[template_child]
         pub toggle_group_memory_unit: TemplateChild<adw::ToggleGroup>,

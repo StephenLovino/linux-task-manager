@@ -83,7 +83,7 @@ fn flatpak_data_dir() -> &'static Path {
 
     DATA_DIR
         .get_or_init(|| {
-            let path = user_home().join(".var/app/io.missioncenter.MissionCenter/data");
+            let path = user_home().join(".var/app/io.github.stephenlovino.TaskManager/data");
             std::fs::create_dir_all(&path).expect("Failed to create flatpak data directory");
             path
         })
@@ -512,7 +512,7 @@ fn main() {
     let app = MissionCenterApplication::new(&app_id, &gio::ApplicationFlags::empty());
     // Keep the resource base path fixed so that icons bundled in the
     // GResource file are still found when a custom app-id is used.
-    app.set_resource_base_path(Some("/io/missioncenter/MissionCenter"));
+    app.set_resource_base_path(Some("/io/github/stephenlovino/TaskManager"));
     app.add_main_option(
         "app-id",
         glib::Char::from(b'a'),

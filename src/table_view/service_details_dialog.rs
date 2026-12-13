@@ -37,7 +37,7 @@ mod imp {
     #[properties(wrapper_type = super::ServiceDetailsDialog)]
     #[derive(gtk::CompositeTemplate)]
     #[template(
-        resource = "/io/missioncenter/MissionCenter/ui/table_view/service_details_dialog.ui"
+        resource = "/io/github/stephenlovino/TaskManager/ui/table_view/service_details_dialog.ui"
     )]
     pub struct ServiceDetailsDialog {
         #[template_child]

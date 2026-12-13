@@ -32,7 +32,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::GpuDetails)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/gpu_details.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/gpu_details.ui")]
     pub struct GpuDetails {
         #[template_child]
         pub utilization: TemplateChild<gtk::Label>,
@@ -280,19 +280,19 @@ mod imp {
             self.parent_constructed();
 
             self.legend_encode
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-dashed-gpu.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-dashed-gpu.svg"));
             self.legend_decode
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-solid-gpu.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-solid-gpu.svg"));
 
             self.legend_gtt
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-dashed-gpu.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-dashed-gpu.svg"));
             self.legend_vram
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-solid-gpu.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-solid-gpu.svg"));
 
             self.legend_clock_mem
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-dashed-gpu.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-dashed-gpu.svg"));
             self.legend_clock
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-solid-gpu.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-solid-gpu.svg"));
         }
     }
 

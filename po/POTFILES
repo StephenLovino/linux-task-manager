@@ -1,6 +1,6 @@
-data/io.missioncenter.MissionCenter.desktop.in
-data/io.missioncenter.MissionCenter.metainfo.xml.in
-data/io.missioncenter.MissionCenter.gschema.xml
+data/io.github.stephenlovino.TaskManager.desktop.in
+data/io.github.stephenlovino.TaskManager.metainfo.xml.in
+data/io.github.stephenlovino.TaskManager.gschema.xml
 
 resources/ui/apps_page/page.blp
 

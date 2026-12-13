@@ -72,7 +72,7 @@ mod imp {
     impl Default for MissionCenterApplication {
         fn default() -> Self {
             Self {
-                settings: gio::Settings::new("io.missioncenter.MissionCenter"),
+                settings: gio::Settings::new("io.github.stephenlovino.TaskManager"),
                 sys_info: RefCell::new(None),
                 window: RefCell::new(None),
                 apps_icons_cache: Cell::new(None),
@@ -260,7 +260,7 @@ impl MissionCenterApplication {
 
         g_message!(
             "MissionCenter::Application",
-            "Starting Mission Center v{}",
+            "Starting Task Manager v{} (based on Mission Center)",
             env!("CARGO_PKG_VERSION")
         );
 
@@ -422,7 +422,7 @@ impl MissionCenterApplication {
         let open_wiki_action = gio::ActionEntry::builder("open-wiki")
             .activate(move |_, _, _| {
                 gio::AppInfo::launch_default_for_uri(
-                    "https://gitlab.com/mission-center-devs/mission-center/-/wikis/home",
+                    "https://github.com/StephenLovino/linux-task-manager#readme",
                     None::<&gio::AppLaunchContext>,
                 )
                 .unwrap_or_else(|_| {
@@ -470,7 +470,7 @@ impl MissionCenterApplication {
         };
 
         let builder =
-            gtk::Builder::from_resource("/io/missioncenter/MissionCenter/ui/keyboard_shortcuts.ui");
+            gtk::Builder::from_resource("/io/github/stephenlovino/TaskManager/ui/keyboard_shortcuts.ui");
         let dialog = builder
             .object::<adw::ShortcutsDialog>("keyboard_shortcuts")
             .expect("Failed to get shortcuts window");
@@ -514,93 +514,36 @@ impl MissionCenterApplication {
         };
 
         let about = adw::AboutDialog::builder()
-            .application_name("Mission Center")
-            .application_icon("io.missioncenter.MissionCenter")
-            .developer_name("Mission Center Developers")
-            .developers(["Romeo Calota", "QwertyChouskie", "jojo2357", "Jan Luca"])
+            .application_name(i18n("Task Manager"))
+            .application_icon("io.github.stephenlovino.TaskManager")
+            .developer_name("StephenLovino")
+            .developers(["StephenLovino"])
             .translator_credits(i18n("translator-credits"))
             .version(VERSION)
-            .issue_url("https://gitlab.com/mission-center-devs/mission-center/-/issues")
-            .copyright("© 2023-2025 Mission Center Developers")
+            .comments(i18n("A Windows 11 Task Manager-style system monitor for Linux, based on Mission Center."))
+            .issue_url("https://github.com/StephenLovino/linux-task-manager/issues")
+            .copyright("© 2026 StephenLovino\nBased on Mission Center © 2023-2025 Mission Center Developers")
             .license_type(gtk::License::Gpl30)
-            .website("https://missioncenter.io")
-            .release_notes(r#"<p>Noteworthy changes:</p>
+            .website("https://github.com/StephenLovino/linux-task-manager")
+            .release_notes(r#"<p>Task Manager is based on Mission Center 1.2.0, with:</p>
 <ul>
-<li>Add a new Battery page to the Performance tab, with charge graphs and detailed battery information (@jlo62)</li>
-<li>Show per-partition usage details on the disk page, including used and free space (@jojo2357)</li>
-<li>Overhaul the graphing backend: smoother animations and rendering, a new loading shimmer while data loads, and less stuttering on application startup (@jojo2357, @kicsyromy)</li>
-<li>Improve application detection, fixing wrong names and icons, phantom entries for PWAs, and constantly cycling processes (@kicsyromy)</li>
-<li>Improvements to the Snap package, which was upgraded to the core24 snap (@kicsyromy)</li>
-<li>Improvements to the AppImage package which now uses quick-sharun, is smaller and no longer depends on FUSE (@kicsyromy)</li>
-</ul>
-<p>Minor features:</p>
-<ul>
-<li>Add a second CPU graph that can show temperature, power draw or CPU frequency (@jlo62)</li>
-<li>Add memory compression (zRAM/zswap) statistics to the Memory page (@timatgca)</li>
-<li>Refactor and redesign the Preferences dialog (@kicsyromy)</li>
-<li>Allow disabling entire device categories and individual network types (@kicsyromy)</li>
-<li>Update to GNOME 50 Platform (@kicsyromy)</li>
-<li>Pause UI refreshes by holding the CTRL key, just like the Windows Task Manager (@jlo62)</li>
-<li>More accurate per-process memory usage using a hybrid PSS approximation (@kicsyromy)</li>
-<li>Show per-process swap usage instead of shared memory in the Apps page (@jlo62)</li>
-<li>Allow sending process signals that require elevation via `pkexec` (@jojo2357)</li>
-<li>Add an option to select what the middle GPU graph displays (@jlo62)</li>
-<li>Add a first run dialog and setup script for advanced features (@jlo62)</li>
-<li>Add `--app-id`/`-a` command-line flag for setting custom application IDs (@kicsyromy)</li>
-<li>Collapse and expand rows using double-click or the left and right arrow keys (@jojo2357)</li>
-<li>Display the network connection state in the network details sidebar (@jojo2357)</li>
-<li>Show total GPU memory on the graph when GTT is not available (@jlo62)</li>
-<li>Add an option to gray out zero values in the Apps page (@jlo62)</li>
-<li>Enhance the About System dialog with more information and better copy functionality (@jlo62)</li>
-<li>Add and rebind keyboard shortcuts, including Alt+1/2/3 for switching pages and F9 for toggling the sidebar (@jlo62)</li>
-<li>Add a visual indicator when CPU speed falls back to BogoMIPS (@bleys1)</li>
-<li>Move icon extraction to backend to improve portability and remote monitoring (@jojo2357)</li>
-</ul>
-<p>Bug fixes:</p>
-<ul>
-<li>Fix pahntom CPU usage spikes when the system is idle (@kicsyromy)</li>
-<li>Fix L3 and L4 cache sizes on CPUs with SNC-like topologies (@kicsyromy)</li>
-<li>Treat ZFS ARC as free memory (@kicsyromy)</li>
-<li>Fix blurry application icons on HiDPI displays (@kicsyromy)</li>
-<li>Fix the SMART dialog so that it properly adapts to narrow widths (@kicsyromy)</li>
-<li>Detect drives becoming ejectable at runtime (@jojo2357)</li>
-<li>Fix a race condition in the Apps page (@jojo2357)</li>
-<li>Fix graphing inconsistency on the disk page (@jojo2357)</li>
-<li>Read CPU temperatures from the hwmon directory used by the SteamDeck (@jlo62)</li>
-</ul>
-<p>Translation updates</p>
-<ul>
-<li>Basque Ibai Oihanguren Sala</li>
-<li>Bulgarian Alexander Stoilov</li>
-<li>Catalan Xusi Fons Jaime Muñoz Martín</li>
-<li>Chinese (Traditional Han script) Kisaragi Hiu 默想刃Mokuso YB</li>
-<li>Chinese (Simplified Han script) lumingzh</li>
-<li>Czech Pavel Borecki</li>
-<li>Dutch Luc van der Werf</li>
-<li>Finnish Henri Koivuranta Jiri Grönroos veiskiboi</li>
-<li>French Norbert V Nota Inutilis ziyad arif Christophe Jaillet</li>
-<li>Georgian Temuri Doghonadze</li>
-<li>German Aircraft192 anon</li>
-<li>Indonesian Arif Budiman</li>
-<li>Irish Aindriú Mac Giolla Eoin</li>
-<li>Italian Pierfrancesco Passerini</li>
-<li>Kabyle ButterflyOfFire</li>
-<li>Korean murllock329</li>
-<li>Norwegian Bokmål ovl-1 Telaneo</li>
-<li>Occitan Quentin PAGÈS</li>
-<li>Polish NooB9496</li>
-<li>Portuguese Hugo Carvalho Jonathan Teixeira</li>
-<li>Portuguese (Brazil) Rafael Henrique Rubens Stuginski Jr</li>
-<li>Russian Anatoly Bogomolov Maxim</li>
-<li>Serbian Марко М. Костић</li>
-<li>Spanish Xusi Fons</li>
-<li>Swedish Game Nobz Jonas Viktor Engkvist</li>
-<li>Tamil தமிழ்நேரம்</li>
-<li>Turkish İsmail POLAT Sabri Ünal</li>
-<li>Ukrainian anonymous Димко</li>
-<li>Vietnamese lebao3105 Loc Huynh</li>
+<li>A Windows 11 Task Manager-style layout and colors</li>
+<li>App history, Startup apps, Users and Details pages</li>
+<li>A heat map on the Processes page</li>
+<li>A fix for SSDs that report their remaining life as a temperature</li>
 </ul>"#)
             .build();
+
+        about.add_credit_section(
+            Some("Based on Mission Center by"),
+            &[
+                "Mission Center Developers https://missioncenter.io",
+                "Romeo Calota",
+                "QwertyChouskie",
+                "jojo2357",
+                "Jan Luca",
+            ],
+        );
 
         about.add_credit_section(
             Some("Standing on the shoulders of giants"),

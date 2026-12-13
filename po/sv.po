@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.5-dev\n"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:2
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:4
+#: data/io.github.stephenlovino.TaskManager.desktop.in:2
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:4
 msgid "Mission Center"
 msgstr "Mission Center"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:9
+#: data/io.github.stephenlovino.TaskManager.desktop.in:9
 #, fuzzy
 msgid ""
 "Task manager;Resource monitor;System monitor;Processor;Processes;Performance "
@@ -32,15 +32,15 @@ msgid ""
 "Manager;Service List;System Services;User Services;systemd;systemctl"
 msgstr "Aktivitetshanterare;Resursövervakare;Systemövervakare;Processor;Processer;Prestandaövervakare;CPU;GPU;Disc;Disk;Minne;Nätverk;Användning"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:6
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:6
 msgid "Mission Center Developers"
 msgstr "Mission Center-utvecklarna"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:17
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:17
 msgid "Monitor system resource usage"
 msgstr "Övervaka systemresursanvändning"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:19
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:19
 msgid ""
 "Monitor your CPU, Memory, Disk, Network and GPU usage, accompanied by a per "
 "app and process breakdown of these statistics"
@@ -48,15 +48,15 @@ msgstr ""
 "Övervaka användningen av CPU, minne, disk, nätverk och GPU, samt visa denna "
 "information per app och process"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:20
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:20
 msgid "Features:"
 msgstr "Funktioner:"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:22
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:22
 msgid "Monitor overall or per-thread CPU usage"
 msgstr "Övervaka total eller per-tråd CPU-användning"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:23
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:23
 msgid ""
 "See system process, thread, and handle count, uptime, clock speed (base and "
 "current), cache sizes"
@@ -64,23 +64,23 @@ msgstr ""
 "Se systemets process-, tråd- och referensantal, drifttid, klockfrekvens "
 "(basfrekvens och aktuell frekvens) samt cachestorlekar"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:24
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:24
 msgid "Monitor RAM and Swap usage"
 msgstr "Övervaka RAM- och växlingsutrymmesanvändning"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:25
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:25
 msgid "See a breakdown how the memory is being used by the system"
 msgstr "Se en uppdelning av hur minnet används i systemet"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:26
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:26
 msgid "Monitor Disk utilization and transfer rates"
 msgstr "Övervaka diskanvändning och överföringshastigheter"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:27
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:27
 msgid "Monitor network utilization and transfer speeds"
 msgstr "Övervaka nätverksanvändning och överföringshastigheter"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:28
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:28
 msgid ""
 "See network interface information such as network card name, connection type "
 "(Wi-Fi or Ethernet), wireless speeds and frequency, hardware address, IP "
@@ -90,7 +90,7 @@ msgstr ""
 "anslutningstyp (Wi-Fi eller Ethernet), trådlösa hastigheter och frekvens, "
 "maskinvaruadress samt IP-adress"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:31
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:31
 msgid ""
 "Monitor overall GPU usage, video encoder and decoder usage, memory usage and "
 "power consumption, powered by the popular NVTOP project"
@@ -99,19 +99,19 @@ msgstr ""
 "-avkodare, minnesanvändningen och strömförbrukningen, med hjälp av det "
 "populära NVTOP-projektet"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:34
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:34
 msgid "Monitor system fans"
 msgstr "Övervaka systemfläktar"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:35
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:35
 msgid "See a breakdown of resource usage by app and process"
 msgstr "Se en översikt över resursanvändningen per app och process"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:36
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:36
 msgid "Supports a minified summary view for simple monitoring"
 msgstr "Stöder en förminskad översiktsvy för enkel övervakning"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:37
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:37
 msgid ""
 "Use hardware accelerated rendering for all the graphs in an effort to reduce "
 "CPU and overall resource usage"
@@ -119,19 +119,19 @@ msgstr ""
 "Använd maskinvaruaccelererad rendering för alla grafer för att minska "
 "belastningen på CPU och övriga resurser"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:40
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:40
 msgid "Uses GTK4 and Libadwaita"
 msgstr "Använder GTK4 och Libadwaita"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:41
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:41
 msgid "Written in Rust"
 msgstr "Skriven i Rust"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:43
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:43
 msgid "Limitations (there is ongoing work to overcome all of these):"
 msgstr "Begränsningar (det pågår arbete för att lösa alla dessa):"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:45
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:45
 msgid ""
 "Intel GPU monitoring is only supported for Broadwell and later GPUs; and "
 "does not support VRAM, power, or temperature monitoring"
@@ -139,7 +139,7 @@ msgstr ""
 "Övervakning av Intel-GPU:er stöds endast för Broadwell och senare, och "
 "saknar stöd för övervakning av VRAM, strömförbrukning eller temperatur"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:48
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:48
 msgid ""
 "When using Linux Mint/Cinnamon, launched applications may not show up in the "
 "\"Applications\" section (Upstream issue: https://github.com/linuxmint/"
@@ -148,27 +148,27 @@ msgstr ""
 "Om du använder Linux Mint/Cinnamon kan det hända att startade appar inte "
 "syns i avsnittet ”Appar” (https://github.com/linuxmint/cinnamon/issues/12015)"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:52
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:52
 msgid "Comments, suggestions, bug reports and contributions welcome"
 msgstr "Kommentarer, förslag, felrapporter och bidrag är välkomna"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:46
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:46
 msgid "Which page is shown on application startup"
 msgstr "Vilken sida visas när programmet startas"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:51
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:51
 msgid "Interface Style"
 msgstr "Utseende"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:52
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:52
 msgid "If light or dark interface style should be used"
 msgstr "Om ljust eller mörkt utseende ska användas"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:58
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:58
 msgid "DEPRECATED! NO LONGER IN USE!"
 msgstr "FÖRÅLDRAT! INTE LÄNGRE I BRUK!"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:64
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:64
 msgid ""
 "How fast should the data be refreshed and the UI updated (in increments of "
 "50ms)"
@@ -176,206 +176,206 @@ msgstr ""
 "Hur snabbt ska data uppdateras och användargränssnittet uppdateras (i steg "
 "om 50 ms)"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:70
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:70
 msgid "How many points should be displayed on each chart?"
 msgstr "Hur många punkter borde visas på varje diagram?"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:75
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:75
 msgid "Whether or not to use bits or bytes (default) for memory"
 msgstr "Om bitar eller byte (standard) ska användas för minne"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:80
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:80
 msgid "Whether or not to use base-10 or base-2 (default) for memory"
 msgstr "Om bas 10 eller bas 2 (standard) ska användas för minne"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:85
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:85
 msgid "Whether or not to use bits or bytes (default) for drive speed + size"
 msgstr ""
 "Om bitar eller byte (standard) ska användas för diskhastighet- och storlek"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:90
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:90
 msgid ""
 "Whether or not to use base-10 or base-2 (default) for drive speed + size"
 msgstr ""
 "Om bas 10 eller bas 2 (standard) ska användas för diskhastighet- och storlek"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:95
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:95
 msgid "Whether or not to use bits (default) or Bytes for network speed"
 msgstr "Om bitar (standard) eller byte ska användas för nätverkshastighet"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:100
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:100
 msgid "Whether or not to use base-10 (default) or base-2 for network speed"
 msgstr "Om bas 10 (standard) eller bas 2 ska användas för nätverkshastighet"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:105
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:105
 msgid ""
 "Whether to set graph max to interface max (false) or the max observed (true)"
 msgstr ""
 "Om grafens maxvärde ska ställas in till gränssnittets maxvärde (false) eller "
 "det högsta observerade värdet (true)"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:110
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:110
 #: resources/ui/preferences/apps_services_page.blp:31
 msgid "Parent and child process stats are shown individually or merged upwards"
 msgstr ""
 "Statistik för föräldra- och barnprocesser visas separat eller sammanställd"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:115
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:115
 msgid "Column sorting is persisted across app restarts"
 msgstr "Kolumnsortering bevaras vid programomstart"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:120
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:120
 msgid "Column order is persisted across app restarts"
 msgstr "Kolumnsortering bevaras vid programomstart"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:125
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:125
 msgid ""
 "Show CPU usage for Apps and Processes scaled to the number of available cores"
 msgstr ""
 "Visa CPU-användning för appar och processer skalad efter antal tillgängliga "
 "kärnor"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:130
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:130
 msgid "Show a separator between each column in the Apps view"
 msgstr "Visa en avgränsare mellan varje kolumn på appsidan"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:135
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:135
 msgid "Gray out values that equal zero in the Apps view"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:140
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:140
 msgid "The column name by which the Apps page view is sorted"
 msgstr "Kolumnnamnet som appsidan sorteras efter"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:145
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:145
 msgid "The sorting direction of the Apps page view"
 msgstr "Sorteringsriktningen på appsidan"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:150
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:150
 msgid "The order of columns in the Apps page view"
 msgstr "Kolumnordningen på appsidan"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:155
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:155
 msgid "The column name by which the Services page view is sorted"
 msgstr "Kolumnnamnet som tjänstesidan sorteras efter"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:160
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:160
 msgid "The sorting direction of the Services page view"
 msgstr "Sorteringsriktningen på tjänstesidan"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:165
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:165
 msgid "The order of columns in the Services page view"
 msgstr "Kolumnordningen på tjänstesidan"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:171
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:171
 msgid "Which graph is shown on the CPU performance page"
 msgstr "Vilken graf som visas på sidan för CPU-prestanda"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:177
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:177
 #, fuzzy
 msgid "Which graph is shown on the bottom graph of the CPU performance page"
 msgstr "Vilken graf som visas på sidan för CPU-prestanda"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:182
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:182
 msgid "Show kernel times in the CPU graphs"
 msgstr "Visa kärntider i CPU-graferna"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:187
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:187
 msgid "Which page is shown on application startup, in the performance tab"
 msgstr ""
 "Vilken sida som ska visas när programmet startas, på fliken för prestanda"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:193
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:193
 msgid "Should performance graphs be smooth or jagged"
 msgstr "Ska prestandagrafer vara släta eller ojämna"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:198
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:198
 msgid "Should graphs be animated"
 msgstr "Ska grafer animeras"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:203
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:203
 msgid "Show CPU information by default"
 msgstr "Visa CPU-information som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:208
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:208
 msgid "Show memory information by default"
 msgstr "Visa minnesinformation som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:213
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:213
 #: resources/ui/preferences/performance_page.blp:70
 msgid "Show disk information by default"
 msgstr "Visa diskinformation som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:218
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:218
 #: resources/ui/preferences/performance_page.blp:75
 msgid "Show network information by default"
 msgstr "Visa nätverksinformation som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:223
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:223
 #, fuzzy
 msgid "Show wired network devices by default"
 msgstr "Visa nätverksinformation som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:228
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:228
 #, fuzzy
 msgid "Show wireless network devices by default"
 msgstr "Visa nätverksinformation som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:233
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:233
 #, fuzzy
 msgid "Show VPN network devices by default"
 msgstr "Visa nätverksinformation som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:238
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:238
 msgid "Show virtual network devices (Docker, Multipass, Bridge) by default"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:243
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:243
 msgid "Show other network devices (Bluetooth, InfiniBand, WWAN) by default"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:248
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:248
 #: resources/ui/preferences/performance_page.blp:103
 msgid "Show GPU information by default"
 msgstr "Visa GPU-information som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:253
-#: data/io.missioncenter.MissionCenter.gschema.xml:258
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:253
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:258
 #: resources/ui/preferences/performance_page.blp:108
 msgid "Show fan information by default"
 msgstr "Visa fläktinformation som standard"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:263
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:263
 msgid "Show the mem composition widget"
 msgstr "Visa widgeten för minnessammansättning"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:268
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:268
 msgid "Show the swap graph"
 msgstr "Visa växlingsfilsgrafen"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:274
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:274
 msgid "Middle Graph's Content and visibility"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:280
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:280
 msgid "Bottom Graph's Content and visibility"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:286
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:286
 msgid "The ordering of entries in the application sidebar"
 msgstr "Sortering av objekt i programmets sidofält"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:292
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:292
 msgid "Graphs that should be hidden in the application sidebar"
 msgstr "Grafer som ska döljas i programmets sidofält"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:297
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:297
 msgid ""
 "Per-device visibility overrides (semicolon-separated name:show or name:hide "
 "entries)"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:302
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:302
 msgid "If it's your first time running Mission Center"
 msgstr ""
 

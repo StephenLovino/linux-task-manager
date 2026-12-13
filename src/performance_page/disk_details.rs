@@ -33,7 +33,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::DiskDetails)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/disk_details.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/disk_details.ui")]
     pub struct DiskDetails {
         #[template_child]
         pub rotation_rate: TemplateChild<gtk::Label>,

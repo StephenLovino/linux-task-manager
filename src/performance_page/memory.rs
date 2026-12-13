@@ -38,7 +38,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePageMemory)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/memory.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/memory.ui")]
     pub struct PerformancePageMemory {
         #[template_child]
         pub total_ram: TemplateChild<gtk::Label>,
@@ -320,11 +320,11 @@ mod imp {
 
             if let Some(legend_commited) = this.legend_commited.get() {
                 legend_commited
-                    .set_resource(Some("/io/missioncenter/MissionCenter/line-dashed-mem.svg"));
+                    .set_resource(Some("/io/github/stephenlovino/TaskManager/line-dashed-mem.svg"));
             }
             if let Some(legend_used) = this.legend_used.get() {
                 legend_used
-                    .set_resource(Some("/io/missioncenter/MissionCenter/line-solid-mem.svg"));
+                    .set_resource(Some("/io/github/stephenlovino/TaskManager/line-solid-mem.svg"));
             }
 
             let total_mem = crate::to_human_readable_nice(
@@ -734,7 +734,7 @@ mod imp {
             });
 
             let tooltip_content_builder = gtk::Builder::from_resource(
-                "/io/missioncenter/MissionCenter/ui/performance_page/memory_info_tooltip.ui",
+                "/io/github/stephenlovino/TaskManager/ui/performance_page/memory_info_tooltip.ui",
             );
 
             let _ = self.tooltip_widget.set(
@@ -768,7 +768,7 @@ mod imp {
             );
 
             let sidebar_content_builder = gtk::Builder::from_resource(
-                "/io/missioncenter/MissionCenter/ui/performance_page/memory_details.ui",
+                "/io/github/stephenlovino/TaskManager/ui/performance_page/memory_details.ui",
             );
             let _ = self.infobar_content.set(
                 sidebar_content_builder

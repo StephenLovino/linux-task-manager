@@ -41,7 +41,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePageBattery)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/battery.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/battery.ui")]
     pub struct PerformancePageBattery {
         #[template_child]
         pub title_battery_name: TemplateChild<gtk::Label>,
@@ -758,7 +758,7 @@ mod imp {
             Self::configure_context_menu(&this);
 
             let sidebar_content_builder = gtk::Builder::from_resource(
-                "/io/missioncenter/MissionCenter/ui/performance_page/battery_details.ui",
+                "/io/github/stephenlovino/TaskManager/ui/performance_page/battery_details.ui",
             );
 
             let _ = self.infobar_content.set(

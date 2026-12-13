@@ -143,8 +143,8 @@ flatpak-job-x86:
     - !reference [ ".shared", "install_flatpak" ]
     - !reference [ ".shared", "checkout_submodule" ]
   script:
-    - cd flatpak && flatpak-builder --repo=repo --ccache --force-clean build io.missioncenter.MissionCenter.json
-    - flatpak build-bundle repo missioncenter-$(arch).flatpak io.missioncenter.MissionCenter
+    - cd flatpak && flatpak-builder --repo=repo --ccache --force-clean build io.github.stephenlovino.TaskManager.json
+    - flatpak build-bundle repo missioncenter-$(arch).flatpak io.github.stephenlovino.TaskManager
   artifacts:
     paths:
       - flatpak/missioncenter-x86_64.flatpak
@@ -163,8 +163,8 @@ flatpak-job-arm:
     - !reference [ ".shared", "install_flatpak" ]
     - !reference [ ".shared", "checkout_submodule" ]
   script:
-    - cd flatpak && flatpak-builder --repo=repo --ccache --force-clean build io.missioncenter.MissionCenter.json
-    - flatpak build-bundle repo missioncenter-$(arch).flatpak io.missioncenter.MissionCenter
+    - cd flatpak && flatpak-builder --repo=repo --ccache --force-clean build io.github.stephenlovino.TaskManager.json
+    - flatpak build-bundle repo missioncenter-$(arch).flatpak io.github.stephenlovino.TaskManager
   artifacts:
     paths:
       - flatpak/missioncenter-aarch64.flatpak

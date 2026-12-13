@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.7.1.dev0\n"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:2
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:4
+#: data/io.github.stephenlovino.TaskManager.desktop.in:2
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:4
 msgid "Mission Center"
 msgstr "任務中心"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:9
+#: data/io.github.stephenlovino.TaskManager.desktop.in:9
 #, fuzzy
 msgid ""
 "Task manager;Resource monitor;System monitor;Processor;Processes;Performance "
@@ -34,15 +34,15 @@ msgstr ""
 "工作管理員;資源監控器;系統監控器;處理器;處理程序;效能監控器;CPU;GPU;磁碟;磁"
 "碟;記憶體;網路;使用率;使用率"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:6
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:6
 msgid "Mission Center Developers"
 msgstr "《任務中心》開發者"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:17
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:17
 msgid "Monitor system resource usage"
 msgstr "監控系統資源使用情況"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:19
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:19
 msgid ""
 "Monitor your CPU, Memory, Disk, Network and GPU usage, accompanied by a per "
 "app and process breakdown of these statistics"
@@ -50,15 +50,15 @@ msgstr ""
 "監控您的 CPU、記憶體、磁碟、網路和 GPU 使用情況，並提供個別應用程式及處理程序"
 "的詳細統計資訊"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:20
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:20
 msgid "Features:"
 msgstr "功能："
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:22
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:22
 msgid "Monitor overall or per-thread CPU usage"
 msgstr "監控整體或每個執行緒的 CPU 使用情況"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:23
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:23
 msgid ""
 "See system process, thread, and handle count, uptime, clock speed (base and "
 "current), cache sizes"
@@ -66,23 +66,23 @@ msgstr ""
 "檢視系統處理程序、執行緒和控制代碼數量、運作時間、時脈（基礎及目前）、快取大"
 "小"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:24
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:24
 msgid "Monitor RAM and Swap usage"
 msgstr "監控 RAM 和 Swap 使用情況"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:25
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:25
 msgid "See a breakdown how the memory is being used by the system"
 msgstr "檢視系統如何使用記憶體的詳細資訊"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:26
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:26
 msgid "Monitor Disk utilization and transfer rates"
 msgstr "監控磁碟使用情況和傳輸速率"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:27
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:27
 msgid "Monitor network utilization and transfer speeds"
 msgstr "監控網路使用情況和傳輸速度"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:28
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:28
 msgid ""
 "See network interface information such as network card name, connection type "
 "(Wi-Fi or Ethernet), wireless speeds and frequency, hardware address, IP "
@@ -91,7 +91,7 @@ msgstr ""
 "檢視網路介面資訊，如網路卡名稱、連線類型（Wi-Fi 或 Ethernet）、無線速度和頻"
 "率、硬體位址、IP 位址"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:31
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:31
 msgid ""
 "Monitor overall GPU usage, video encoder and decoder usage, memory usage and "
 "power consumption, powered by the popular NVTOP project"
@@ -99,37 +99,37 @@ msgstr ""
 "監控整體 GPU 使用情況、視訊編碼器和解碼器使用情況、記憶體使用情況和功耗，由熱"
 "門的 NVTOP 專案提供支援"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:34
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:34
 msgid "Monitor system fans"
 msgstr "監控系統風扇"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:35
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:35
 msgid "See a breakdown of resource usage by app and process"
 msgstr "檢視應用程式和處理程序的資源使用詳細資訊"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:36
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:36
 msgid "Supports a minified summary view for simple monitoring"
 msgstr "支援縮小的摘要檢視以進行簡單監控"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:37
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:37
 msgid ""
 "Use hardware accelerated rendering for all the graphs in an effort to reduce "
 "CPU and overall resource usage"
 msgstr "為所有圖表使用硬體加速算繪，來儘量減少 CPU 和整體資源使用"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:40
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:40
 msgid "Uses GTK4 and Libadwaita"
 msgstr "使用 GTK4 和 Libadwaita"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:41
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:41
 msgid "Written in Rust"
 msgstr "使用 Rust 撰寫"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:43
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:43
 msgid "Limitations (there is ongoing work to overcome all of these):"
 msgstr "限制（目前正在努力克服這些限制）："
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:45
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:45
 msgid ""
 "Intel GPU monitoring is only supported for Broadwell and later GPUs; and "
 "does not support VRAM, power, or temperature monitoring"
@@ -137,7 +137,7 @@ msgstr ""
 "僅 Broadwell 及更高版本的 GPU 支援 Intel GPU 監控；且不支援 VRAM、電源或溫度"
 "監控"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:48
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:48
 msgid ""
 "When using Linux Mint/Cinnamon, launched applications may not show up in the "
 "\"Applications\" section (Upstream issue: https://github.com/linuxmint/"
@@ -146,224 +146,224 @@ msgstr ""
 "使用 Linux Mint/Cinnamon 時，啟動的應用程式可能不會顯示在「應用程式」部分（上"
 "游問題：https://github.com/linuxmint/cinnamon/issues/12015）"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:52
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:52
 msgid "Comments, suggestions, bug reports and contributions welcome"
 msgstr "歡迎提供評論、建議、錯誤報告和貢獻"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:46
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:46
 msgid "Which page is shown on application startup"
 msgstr "應用程式啟動時顯示的頁面"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:51
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:51
 msgid "Interface Style"
 msgstr "介面風格："
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:52
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:52
 msgid "If light or dark interface style should be used"
 msgstr "是否應使用亮色或暗色介面風格"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:58
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:58
 msgid "DEPRECATED! NO LONGER IN USE!"
 msgstr "已淘汰！不再使用！"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:64
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:64
 msgid ""
 "How fast should the data be refreshed and the UI updated (in increments of "
 "50ms)"
 msgstr "資料更新和 UI 更新應該要多快 (一次增加 50 毫秒)"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:70
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:70
 msgid "How many points should be displayed on each chart?"
 msgstr "每張圖表要顯示多少點？"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:75
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:75
 msgid "Whether or not to use bits or bytes (default) for memory"
 msgstr "要使用 bits（位元）還是 Bytes （位元組，預設）表示記憶體"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:80
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:80
 msgid "Whether or not to use base-10 or base-2 (default) for memory"
 msgstr "要使用 10 進制還是 2 進制（預設）表示記憶體"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:85
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:85
 msgid "Whether or not to use bits or bytes (default) for drive speed + size"
 msgstr "要使用 bits（位元）還是 Bytes （位元組，預設）表示磁碟速度及大小"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:90
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:90
 msgid ""
 "Whether or not to use base-10 or base-2 (default) for drive speed + size"
 msgstr "要使用 10 進制還是 2 進制（預設）表示磁碟速度及大小"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:95
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:95
 msgid "Whether or not to use bits (default) or Bytes for network speed"
 msgstr "要使用 bits（位元，預設）還是 Bytes （位元組）表示網路速度"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:100
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:100
 msgid "Whether or not to use base-10 (default) or base-2 for network speed"
 msgstr "要使用 10 進制（預設）還是 2 進制表示表示網路速度"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:105
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:105
 msgid ""
 "Whether to set graph max to interface max (false) or the max observed (true)"
 msgstr "圖表最大值要設定為介面最大值（關）還是觀察到的最大值（開）"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:110
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:110
 #: resources/ui/preferences/apps_services_page.blp:31
 msgid "Parent and child process stats are shown individually or merged upwards"
 msgstr "上層程序與其子程序的數據要分別還是合併顯示"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:115
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:115
 msgid "Column sorting is persisted across app restarts"
 msgstr "欄位排序狀態將在程式關閉後保持"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:120
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:120
 msgid "Column order is persisted across app restarts"
 msgstr "程式關閉時記住欄位順序"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:125
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:125
 msgid ""
 "Show CPU usage for Apps and Processes scaled to the number of available cores"
 msgstr "顯示應用程式與程序的 CPU 使用率，依可用核心數縮放"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:130
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:130
 msgid "Show a separator between each column in the Apps view"
 msgstr "於應用程式頁面中的每列之間顯示分隔線"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:135
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:135
 msgid "Gray out values that equal zero in the Apps view"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:140
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:140
 msgid "The column name by which the Apps page view is sorted"
 msgstr "排序應用程式頁面檢視用的欄位名稱"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:145
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:145
 msgid "The sorting direction of the Apps page view"
 msgstr "應用程式頁面檢視的排序方向"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:150
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:150
 msgid "The order of columns in the Apps page view"
 msgstr "應用程式頁面檢視的欄位順序"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:155
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:155
 msgid "The column name by which the Services page view is sorted"
 msgstr "服務頁面檢視排序依據的欄位名稱"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:160
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:160
 msgid "The sorting direction of the Services page view"
 msgstr "服務頁面檢視的排序方向"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:165
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:165
 msgid "The order of columns in the Services page view"
 msgstr "服務頁面檢視的欄位排序"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:171
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:171
 msgid "Which graph is shown on the CPU performance page"
 msgstr "在 CPU 效能頁面上顯示哪個圖表"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:177
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:177
 #, fuzzy
 msgid "Which graph is shown on the bottom graph of the CPU performance page"
 msgstr "在 CPU 效能頁面上顯示哪個圖表"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:182
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:182
 msgid "Show kernel times in the CPU graphs"
 msgstr "在 CPU 圖表中顯示核心時間"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:187
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:187
 msgid "Which page is shown on application startup, in the performance tab"
 msgstr "在效能標籤中，應用程式啟動時顯示的頁面"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:193
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:193
 msgid "Should performance graphs be smooth or jagged"
 msgstr "性能圖表應該是平滑的還是鋸齒狀的"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:198
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:198
 msgid "Should graphs be animated"
 msgstr "圖表是否要有動態效果"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:203
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:203
 msgid "Show CPU information by default"
 msgstr "預設顯示 CPU 資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:208
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:208
 msgid "Show memory information by default"
 msgstr "預設顯示記憶體資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:213
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:213
 #: resources/ui/preferences/performance_page.blp:70
 msgid "Show disk information by default"
 msgstr "預設顯示磁碟資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:218
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:218
 #: resources/ui/preferences/performance_page.blp:75
 msgid "Show network information by default"
 msgstr "預設顯示網路資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:223
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:223
 #, fuzzy
 msgid "Show wired network devices by default"
 msgstr "預設顯示網路資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:228
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:228
 #, fuzzy
 msgid "Show wireless network devices by default"
 msgstr "預設顯示網路資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:233
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:233
 #, fuzzy
 msgid "Show VPN network devices by default"
 msgstr "預設顯示網路資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:238
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:238
 msgid "Show virtual network devices (Docker, Multipass, Bridge) by default"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:243
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:243
 msgid "Show other network devices (Bluetooth, InfiniBand, WWAN) by default"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:248
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:248
 #: resources/ui/preferences/performance_page.blp:103
 msgid "Show GPU information by default"
 msgstr "預設顯示 GPU 資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:253
-#: data/io.missioncenter.MissionCenter.gschema.xml:258
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:253
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:258
 #: resources/ui/preferences/performance_page.blp:108
 msgid "Show fan information by default"
 msgstr "預設顯示風扇資訊"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:263
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:263
 msgid "Show the mem composition widget"
 msgstr "顯示記憶體組成小工具"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:268
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:268
 msgid "Show the swap graph"
 msgstr "顯示交換空間圖表"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:274
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:274
 msgid "Middle Graph's Content and visibility"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:280
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:280
 msgid "Bottom Graph's Content and visibility"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:286
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:286
 msgid "The ordering of entries in the application sidebar"
 msgstr "應用程式側欄中條目的順序"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:292
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:292
 msgid "Graphs that should be hidden in the application sidebar"
 msgstr "隱藏在應用程式側邊欄中的圖表"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:297
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:297
 msgid ""
 "Per-device visibility overrides (semicolon-separated name:show or name:hide "
 "entries)"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:302
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:302
 msgid "If it's your first time running Mission Center"
 msgstr ""
 

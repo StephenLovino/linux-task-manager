@@ -96,7 +96,7 @@ mod imp {
 
     #[derive(Properties, gtk::CompositeTemplate)]
     #[properties(wrapper_type = super::TableView)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/table_view/table_view.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/table_view/table_view.ui")]
     pub struct TableView {
         #[template_child]
         pub column_view: TemplateChild<gtk::ColumnView>,

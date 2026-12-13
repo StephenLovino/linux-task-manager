@@ -65,7 +65,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePageGpu)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/gpu.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/gpu.ui")]
     pub struct PerformancePageGpu {
         #[template_child]
         pub gpu_id: TemplateChild<gtk::Label>,

@@ -78,7 +78,7 @@ mod imp {
     use super::*;
 
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/preferences/window.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/preferences/window.ui")]
     pub struct PreferencesDialog {}
 
     impl Default for PreferencesDialog {

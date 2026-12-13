@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.17-dev\n"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:2
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:4
+#: data/io.github.stephenlovino.TaskManager.desktop.in:2
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:4
 msgid "Mission Center"
 msgstr "மிசன் நடுவண்"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:9
+#: data/io.github.stephenlovino.TaskManager.desktop.in:9
 #, fuzzy
 msgid ""
 "Task manager;Resource monitor;System monitor;Processor;Processes;Performance "
@@ -34,15 +34,15 @@ msgstr ""
 "பணி மேலாளர்; வள மானிட்டர்; கணினி மானிட்டர்; செயலி; செயல்முறைகள்; செயல்திறன் மானிட்டர்; "
 "சிபியு; சி.பீ.;Disc;Disk;Memory;Network;Utilisation;Utilization"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:6
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:6
 msgid "Mission Center Developers"
 msgstr "மிசன் சென்டர் உருவாக்குபவர்கள்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:17
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:17
 msgid "Monitor system resource usage"
 msgstr "கணினி வள பயன்பாட்டை கண்காணிக்கவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:19
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:19
 msgid ""
 "Monitor your CPU, Memory, Disk, Network and GPU usage, accompanied by a per "
 "app and process breakdown of these statistics"
@@ -50,15 +50,15 @@ msgstr ""
 "உங்கள் CPU, நினைவகம், வட்டு, பிணையம் மற்றும் சி.பீ.U usage, accompanied by a per app "
 "and process breakdown of these statistics"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:20
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:20
 msgid "Features:"
 msgstr "அம்சங்கள்:"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:22
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:22
 msgid "Monitor overall or per-thread CPU usage"
 msgstr "ஒட்டுமொத்த அல்லது ஒரு நூல் சிபியு பயன்பாட்டைக் கண்காணிக்கவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:23
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:23
 msgid ""
 "See system process, thread, and handle count, uptime, clock speed (base and "
 "current), cache sizes"
@@ -66,23 +66,23 @@ msgstr ""
 "கணினி செயல்முறை, நூல் மற்றும் கைப்பிடி எண்ணிக்கை, நேரம், கடிகார விரைவு (அடிப்படை "
 "மற்றும் நடப்பு), கேச் அளவுகள் ஆகியவற்றைக் காண்க"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:24
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:24
 msgid "Monitor RAM and Swap usage"
 msgstr "ரேம் கண்காணித்து பயன்பாட்டை மாற்றவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:25
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:25
 msgid "See a breakdown how the memory is being used by the system"
 msgstr "கணினியால் நினைவகம் எவ்வாறு பயன்படுத்தப்படுகிறது என்பதை ஒரு முறிவைக் காண்க"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:26
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:26
 msgid "Monitor Disk utilization and transfer rates"
 msgstr "வட்டு பயன்பாடு மற்றும் பரிமாற்ற விகிதங்களை கண்காணிக்கவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:27
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:27
 msgid "Monitor network utilization and transfer speeds"
 msgstr "பிணைய பயன்பாடு மற்றும் பரிமாற்ற வேகத்தை கண்காணிக்கவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:28
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:28
 msgid ""
 "See network interface information such as network card name, connection type "
 "(Wi-Fi or Ethernet), wireless speeds and frequency, hardware address, IP "
@@ -91,7 +91,7 @@ msgstr ""
 "பிணைய அட்டை பெயர், இணைப்பு வகை (வைஃபை அல்லது ஈதர்நெட்), வயர்லெச் விரைவு மற்றும் "
 "அதிர்வெண், வன்பொருள் முகவரி, ஐபி முகவரி போன்ற பிணைய இடைமுக தகவல்களைப் பார்க்கவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:31
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:31
 msgid ""
 "Monitor overall GPU usage, video encoder and decoder usage, memory usage and "
 "power consumption, powered by the popular NVTOP project"
@@ -100,19 +100,19 @@ msgstr ""
 "பயன்பாடு மற்றும் மின் நுகர்வு ஆகியவற்றைக் கண்காணிக்கவும், பிரபலமான என்விடாப் திட்டத்தால் "
 "இயக்கப்படுகிறது"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:34
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:34
 msgid "Monitor system fans"
 msgstr "கணினி ரசிகர்களை கண்காணிக்கவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:35
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:35
 msgid "See a breakdown of resource usage by app and process"
 msgstr "பயன்பாடு மற்றும் செயல்முறை மூலம் வள பயன்பாட்டின் முறிவைக் காண்க"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:36
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:36
 msgid "Supports a minified summary view for simple monitoring"
 msgstr "எளிய கண்காணிப்புக்கான குறைக்கப்பட்ட சுருக்கக் காட்சியை ஆதரிக்கிறது"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:37
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:37
 msgid ""
 "Use hardware accelerated rendering for all the graphs in an effort to reduce "
 "CPU and overall resource usage"
@@ -120,19 +120,19 @@ msgstr ""
 "சிபியு மற்றும் ஒட்டுமொத்த வள பயன்பாட்டைக் குறைக்கும் முயற்சியில் அனைத்து வரைபடங்களுக்கும் "
 "வன்பொருள் துரிதப்படுத்தப்பட்ட வழங்குதல் பயன்படுத்தவும்"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:40
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:40
 msgid "Uses GTK4 and Libadwaita"
 msgstr "GTK4 மற்றும் லிபாட்வைட்டாவைப் பயன்படுத்துகிறது"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:41
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:41
 msgid "Written in Rust"
 msgstr "துருவில் எழுதப்பட்டது"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:43
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:43
 msgid "Limitations (there is ongoing work to overcome all of these):"
 msgstr "வரம்புகள் (இவை அனைத்தையும் சமாளிக்க தொடர்ந்து பணிகள் உள்ளன):"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:45
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:45
 msgid ""
 "Intel GPU monitoring is only supported for Broadwell and later GPUs; and "
 "does not support VRAM, power, or temperature monitoring"
@@ -140,7 +140,7 @@ msgstr ""
 "இன்டெல் சி.பீ.யூ கண்காணிப்பு பிராட்வெல் மற்றும் பின்னர் சி.பீ.யுகளுக்கு மட்டுமே "
 "ஆதரிக்கப்படுகிறது; மற்றும் VRAM, ஆற்றல் அல்லது வெப்பநிலை கண்காணிப்பை ஆதரிக்காது"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:48
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:48
 msgid ""
 "When using Linux Mint/Cinnamon, launched applications may not show up in the "
 "\"Applications\" section (Upstream issue: https://github.com/linuxmint/"
@@ -149,27 +149,27 @@ msgstr ""
 "லினக்ச் புதினா/இலவங்கப்பட்டை பயன்படுத்தும்போது, தொடங்கப்பட்ட \"பயன்பாடுகள்\" பிரிவில் "
 "காட்டப்படாது (அப்ச்ட்ரீம் வெளியீடு: https://github.com/linuxmint/cinman/issues/12015)"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:52
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:52
 msgid "Comments, suggestions, bug reports and contributions welcome"
 msgstr "கருத்துகள், பரிந்துரைகள், பிழை அறிக்கைகள் மற்றும் பங்களிப்புகள் வரவேற்கப்படுகின்றன"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:46
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:46
 msgid "Which page is shown on application startup"
 msgstr "பயன்பாட்டு தொடக்கத்தில் எந்தப் பக்கம் காட்டப்பட்டுள்ளது"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:51
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:51
 msgid "Interface Style"
 msgstr "இடைமுக நடை"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:52
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:52
 msgid "If light or dark interface style should be used"
 msgstr "ஒளி அல்லது இருண்ட இடைமுக பாணியைப் பயன்படுத்த வேண்டும் என்றால்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:58
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:58
 msgid "DEPRECATED! NO LONGER IN USE!"
 msgstr "மதிப்பிடப்பட்டது! இனி பயன்பாட்டில் இல்லை!"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:64
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:64
 msgid ""
 "How fast should the data be refreshed and the UI updated (in increments of "
 "50ms)"
@@ -177,213 +177,213 @@ msgstr ""
 "தரவு எவ்வளவு விரைவாக புதுப்பிக்கப்பட வேண்டும் மற்றும் இடைமுகம் புதுப்பிக்கப்பட வேண்டும் "
 "(50ms அதிகரிப்புகளில்)"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:70
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:70
 msgid "How many points should be displayed on each chart?"
 msgstr "ஒவ்வொரு விளக்கப்படத்திலும் எத்தனை புள்ளிகள் காட்டப்பட வேண்டும்?"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:75
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:75
 msgid "Whether or not to use bits or bytes (default) for memory"
 msgstr "நினைவகத்திற்கு பிட்கள் அல்லது பைட்டுகள் (இயல்புநிலை) பயன்படுத்தலாமா இல்லையா"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:80
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:80
 msgid "Whether or not to use base-10 or base-2 (default) for memory"
 msgstr ""
 "நினைவகத்திற்கு அடிப்படை -10 அல்லது பேச் -2 (இயல்புநிலை) ஐப் பயன்படுத்தலாமா வேண்டாமா "
 "இல்லையா"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:85
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:85
 msgid "Whether or not to use bits or bytes (default) for drive speed + size"
 msgstr ""
 "இயக்கி விரைவு + அளவிற்கு பிட்கள் அல்லது பைட்டுகள் (இயல்புநிலை) பயன்படுத்த வேண்டுமா "
 "இல்லையா"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:90
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:90
 msgid ""
 "Whether or not to use base-10 or base-2 (default) for drive speed + size"
 msgstr ""
 "இயக்கி விரைவு + அளவிற்கு பேச் -10 அல்லது பேச் -2 (இயல்புநிலை) ஐப் பயன்படுத்தலாமா "
 "இல்லையா"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:95
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:95
 msgid "Whether or not to use bits (default) or Bytes for network speed"
 msgstr ""
 "பிணைய வேகத்திற்கு பிட்கள் (இயல்புநிலை) அல்லது பைட்டுகளைப் பயன்படுத்த வேண்டுமா இல்லையா"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:100
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:100
 msgid "Whether or not to use base-10 (default) or base-2 for network speed"
 msgstr ""
 "பிணைய வேகத்திற்கு அடிப்படை -10 (இயல்புநிலை) அல்லது பேச் -2 ஐப் பயன்படுத்த வேண்டுமா "
 "இல்லையா"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:105
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:105
 msgid ""
 "Whether to set graph max to interface max (false) or the max observed (true)"
 msgstr ""
 "வரைபட அதிகபட்சத்தை அதிகபட்சம் (பொய்) அல்லது அதிகபட்சம் கவனிக்கப்பட்ட (உண்மை) என அமைக்க "
 "வேண்டுமா"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:110
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:110
 #: resources/ui/preferences/apps_services_page.blp:31
 msgid "Parent and child process stats are shown individually or merged upwards"
 msgstr ""
 "பெற்றோர் மற்றும் குழந்தை செயல்முறை புள்ளிவிவரங்கள் தனித்தனியாக காட்டப்படுகின்றன அல்லது "
 "மேல்நோக்கி இணைக்கப்படுகின்றன"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:115
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:115
 msgid "Column sorting is persisted across app restarts"
 msgstr "பயன்பாட்டு மறுதொடக்கங்கள் முழுவதும் நெடுவரிசை வரிசையாக்கம் தொடர்கிறது"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:120
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:120
 msgid "Column order is persisted across app restarts"
 msgstr "பயன்பாட்டு மறுதொடக்கங்கள் முழுவதும் நெடுவரிசை ஒழுங்கு தொடர்கிறது"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:125
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:125
 msgid ""
 "Show CPU usage for Apps and Processes scaled to the number of available cores"
 msgstr ""
 "கிடைக்கக்கூடிய கோர்களின் எண்ணிக்கையில் அளவிடப்பட்ட பயன்பாடுகள் மற்றும் செயல்முறைகளுக்கான "
 "சிபியு பயன்பாட்டைக் காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:130
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:130
 msgid "Show a separator between each column in the Apps view"
 msgstr "பயன்பாடுகளின் பார்வையில் ஒவ்வொரு நெடுவரிசைக்கும் இடையில் ஒரு பிரிப்பான் காண்பி"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:135
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:135
 msgid "Gray out values that equal zero in the Apps view"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:140
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:140
 msgid "The column name by which the Apps page view is sorted"
 msgstr "பயன்பாடுகளின் பக்கக் காட்சி வரிசைப்படுத்தப்பட்ட நெடுவரிசை பெயர்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:145
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:145
 msgid "The sorting direction of the Apps page view"
 msgstr "பயன்பாடுகளின் பக்கக் காட்சியின் வரிசையாக்க திசை"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:150
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:150
 msgid "The order of columns in the Apps page view"
 msgstr "பயன்பாடுகள் பக்கக் காட்சியில் நெடுவரிசைகளின் வரிசை"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:155
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:155
 msgid "The column name by which the Services page view is sorted"
 msgstr "சேவைகள் பக்கக் காட்சி வரிசைப்படுத்தப்பட்ட நெடுவரிசைப் பெயர்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:160
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:160
 msgid "The sorting direction of the Services page view"
 msgstr "சேவைகள் பக்கக் காட்சியின் வரிசையாக்க திசை"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:165
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:165
 msgid "The order of columns in the Services page view"
 msgstr "சேவைகள் பக்கக் காட்சியில் உள்ள நெடுவரிசைகளின் வரிசை"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:171
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:171
 msgid "Which graph is shown on the CPU performance page"
 msgstr "எந்த வரைபடம் சிபியு செயல்திறன் பக்கத்தில் காட்டப்பட்டுள்ளது"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:177
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:177
 #, fuzzy
 msgid "Which graph is shown on the bottom graph of the CPU performance page"
 msgstr "எந்த வரைபடம் சிபியு செயல்திறன் பக்கத்தில் காட்டப்பட்டுள்ளது"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:182
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:182
 msgid "Show kernel times in the CPU graphs"
 msgstr "சிபியு வரைபடங்களில் கர்னல் நேரங்களைக் காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:187
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:187
 msgid "Which page is shown on application startup, in the performance tab"
 msgstr "செயல்திறன் தாவலில், பயன்பாட்டு தொடக்கத்தில் எந்தப் பக்கம் காட்டப்பட்டுள்ளது"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:193
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:193
 msgid "Should performance graphs be smooth or jagged"
 msgstr "செயல்திறன் வரைபடங்கள் மென்மையாகவோ அல்லது துண்டிக்கப்பட வேண்டும்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:198
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:198
 msgid "Should graphs be animated"
 msgstr "வரைபடங்கள் அனிமேசன் செய்யப்பட வேண்டும்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:203
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:203
 msgid "Show CPU information by default"
 msgstr "முன்னிருப்பாக சிபியு தகவலைக் காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:208
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:208
 msgid "Show memory information by default"
 msgstr "நினைவக தகவல்களை இயல்பாகவே காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:213
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:213
 #: resources/ui/preferences/performance_page.blp:70
 msgid "Show disk information by default"
 msgstr "வட்டு தகவல்களை இயல்பாகவே காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:218
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:218
 #: resources/ui/preferences/performance_page.blp:75
 msgid "Show network information by default"
 msgstr "பிணையம் தகவல்களை இயல்பாக காட்டுங்கள்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:223
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:223
 #, fuzzy
 msgid "Show wired network devices by default"
 msgstr "பிணையம் தகவல்களை இயல்பாக காட்டுங்கள்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:228
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:228
 #, fuzzy
 msgid "Show wireless network devices by default"
 msgstr "பிணையம் தகவல்களை இயல்பாக காட்டுங்கள்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:233
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:233
 #, fuzzy
 msgid "Show VPN network devices by default"
 msgstr "பிணையம் தகவல்களை இயல்பாக காட்டுங்கள்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:238
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:238
 msgid "Show virtual network devices (Docker, Multipass, Bridge) by default"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:243
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:243
 msgid "Show other network devices (Bluetooth, InfiniBand, WWAN) by default"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:248
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:248
 #: resources/ui/preferences/performance_page.blp:103
 msgid "Show GPU information by default"
 msgstr "முன்னிருப்பாக GPU தகவலைக் காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:253
-#: data/io.missioncenter.MissionCenter.gschema.xml:258
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:253
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:258
 #: resources/ui/preferences/performance_page.blp:108
 msgid "Show fan information by default"
 msgstr "விசிறி தகவல்களை இயல்பாகவே காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:263
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:263
 msgid "Show the mem composition widget"
 msgstr "மெம் கலவை விட்செட்டைக் காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:268
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:268
 msgid "Show the swap graph"
 msgstr "இடமாற்று வரைபடத்தைக் காட்டு"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:274
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:274
 msgid "Middle Graph's Content and visibility"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:280
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:280
 msgid "Bottom Graph's Content and visibility"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:286
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:286
 msgid "The ordering of entries in the application sidebar"
 msgstr "பயன்பாட்டு பக்கப்பட்டியில் உள்ளீடுகளை வரிசைப்படுத்துதல்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:292
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:292
 msgid "Graphs that should be hidden in the application sidebar"
 msgstr "பயன்பாட்டு பக்கப்பட்டியில் மறைக்கப்பட வேண்டிய வரைபடங்கள்"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:297
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:297
 msgid ""
 "Per-device visibility overrides (semicolon-separated name:show or name:hide "
 "entries)"
 msgstr ""
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:302
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:302
 msgid "If it's your first time running Mission Center"
 msgstr ""
 

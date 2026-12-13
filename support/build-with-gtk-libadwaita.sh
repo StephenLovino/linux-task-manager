@@ -351,7 +351,7 @@ BUILD_DIR="_build-$(arch)"
 rm -rf "$BUILD_DIR" && meson setup "$BUILD_DIR" -Dbuildtype=release -Db_lto=true -Dprefix=/usr
 ninja -C "$BUILD_DIR" && env DESTDIR="$OUT_PATH" ninja -C "$BUILD_DIR" install
 
-cp "$OUT_PATH/usr/share/glib-2.0/schemas/io.missioncenter.MissionCenter.gschema.xml" "$DEPS_PATH/usr/share/glib-2.0/schemas/"
+cp "$OUT_PATH/usr/share/glib-2.0/schemas/io.github.stephenlovino.TaskManager.gschema.xml" "$DEPS_PATH/usr/share/glib-2.0/schemas/"
 glib-compile-schemas "$DEPS_PATH/usr/share/glib-2.0/schemas/"
 
 cd "$DEPS_PATH"

@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=Mission Center
+Name=Task Manager
 Exec=missioncenter
-Icon=io.missioncenter.MissionCenter
+Icon=io.github.stephenlovino.TaskManager
 Terminal=false
 Type=Application
 Categories=GTK;System;Monitor;

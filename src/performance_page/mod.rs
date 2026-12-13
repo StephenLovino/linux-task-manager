@@ -112,7 +112,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePage)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/page.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/page.ui")]
     pub struct PerformancePage {
         #[template_child]
         pub breakpoint: TemplateChild<adw::Breakpoint>,

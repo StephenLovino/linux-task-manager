@@ -53,7 +53,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePageCpu)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/cpu.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/cpu.ui")]
     pub struct PerformancePageCpu {
         #[template_child]
         pub cpu_name: TemplateChild<gtk::Label>,
@@ -1133,7 +1133,7 @@ mod imp {
             self.bottom_graph.connect_to_settings(&settings!());
 
             let sidebar_content_builder = gtk::Builder::from_resource(
-                "/io/missioncenter/MissionCenter/ui/performance_page/cpu_details.ui",
+                "/io/github/stephenlovino/TaskManager/ui/performance_page/cpu_details.ui",
             );
 
             let _ = self.infobar_content.set(

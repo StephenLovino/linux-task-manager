@@ -44,7 +44,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePageDisk)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/disk.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/disk.ui")]
     pub struct PerformancePageDisk {
         #[template_child]
         pub description: TemplateChild<gtk::Box>,
@@ -195,10 +195,10 @@ mod imp {
 
             this.infobar_content
                 .legend_read()
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-solid-disk.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-solid-disk.svg"));
             this.infobar_content
                 .legend_write()
-                .set_resource(Some("/io/missioncenter/MissionCenter/line-dashed-disk.svg"));
+                .set_resource(Some("/io/github/stephenlovino/TaskManager/line-dashed-disk.svg"));
 
             let cap = disk.capacity_bytes;
             this.infobar_content.capacity().set_text(&if cap > 0 {

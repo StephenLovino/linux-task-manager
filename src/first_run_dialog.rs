@@ -34,7 +34,7 @@ mod imp {
     use super::*;
 
     #[derive(gtk::CompositeTemplate, Default)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/first_run_dialog.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/first_run_dialog.ui")]
     pub struct FirstRunDialog {
         #[template_child]
         pub close: TemplateChild<gtk::Button>,
@@ -190,7 +190,7 @@ impl FirstRunDialog {
                     let restart_dialog = AlertDialog::builder()
                         .modal(true)
                         .message(&i18n("Success!"))
-                        .detail(&i18n("Restart Mission Center to apply changes?"))
+                        .detail(&i18n("Restart Task Manager to apply changes?"))
                         .buttons([i18n("Restart"), i18n("Close")])
                         .build();
                     let app_clone = app_clone.clone();

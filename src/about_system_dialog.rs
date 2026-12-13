@@ -29,7 +29,7 @@ mod imp {
     use super::*;
 
     #[derive(gtk::CompositeTemplate, Default)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/about_system_dialog.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/about_system_dialog.ui")]
     pub struct AboutSystemDialog {
         // OS info
         #[template_child]

@@ -42,7 +42,7 @@ mod imp {
 
     #[derive(gtk::CompositeTemplate, Default)]
     #[template(
-        resource = "/io/missioncenter/MissionCenter/ui/performance_page/disk_partition_usage_item.ui"
+        resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/disk_partition_usage_item.ui"
     )]
     pub struct PartitionUsageItem {
         #[template_child]

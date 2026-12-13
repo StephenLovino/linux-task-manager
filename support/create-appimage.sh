@@ -20,8 +20,8 @@ wget "$EXTRA_PACKAGES" -O ./get-debloated-pkgs
 chmod +x ./get-debloated-pkgs
 
 export VERSION=$(grep -oP 'version = \K.*' "$SRC_PATH/Cargo.toml" | head -n1 | tr -d '"')
-export ICON=/usr/share/icons/hicolor/scalable/apps/io.missioncenter.MissionCenter.svg
-export DESKTOP=/usr/share/applications/io.missioncenter.MissionCenter.desktop
+export ICON=/usr/share/icons/hicolor/scalable/apps/io.github.stephenlovino.TaskManager.svg
+export DESKTOP=/usr/share/applications/io.github.stephenlovino.TaskManager.desktop
 export OUTPATH="$SRC_PATH/"
 export OUTNAME=MissionCenter-"$VERSION"-"$ARCH".AppImage
 

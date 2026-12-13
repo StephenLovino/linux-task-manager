@@ -14,7 +14,7 @@ fn base_path() -> &'static Option<String> {
         };
         if is_flatpak {
             if let Ok(home) = env::var("HOME") {
-                Some(home + "/.var/app/io.missioncenter.MissionCenter/config")
+                Some(home + "/.var/app/io.github.stephenlovino.TaskManager/config")
             } else {
                 None
             }

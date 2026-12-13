@@ -30,7 +30,7 @@ mod imp {
     use super::*;
 
     #[derive(gtk::CompositeTemplate, Default)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/preferences/performance_page.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/preferences/performance_page.ui")]
     pub struct PreferencesPerformancePage {
         #[template_child]
         pub data_points: TemplateChild<Scale>,

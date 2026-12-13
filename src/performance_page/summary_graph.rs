@@ -133,7 +133,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::SummaryGraph)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/summary_graph.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/summary_graph.ui")]
     #[allow(dead_code)]
     pub struct SummaryGraph {
         pub drop_hint: SidebarDropHint,

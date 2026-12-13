@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.8.dev0\n"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:2
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:4
+#: data/io.github.stephenlovino.TaskManager.desktop.in:2
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:4
 msgid "Mission Center"
 msgstr "미션 센터"
 
-#: data/io.missioncenter.MissionCenter.desktop.in:9
+#: data/io.github.stephenlovino.TaskManager.desktop.in:9
 msgid ""
 "Task manager;Resource monitor;System monitor;Processor;Processes;Performance "
 "monitor;CPU;GPU;Disc;Disk;Memory;Network;Utilisation;Utilization;Service;Services;Service "
@@ -34,15 +34,15 @@ msgstr ""
 "모니터;CPU;GPU;디스크;디스크;메모리;네트워크;이용률;이용률;서비스;서비스;서비스 "
 "관리자;서비스 목록;시스템 서비스;사용자 서비스;systemd;systemctl"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:6
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:6
 msgid "Mission Center Developers"
 msgstr "미션 센터 개발자"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:17
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:17
 msgid "Monitor system resource usage"
 msgstr "시스템 자원 이용률을 감시합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:19
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:19
 msgid ""
 "Monitor your CPU, Memory, Disk, Network and GPU usage, accompanied by a per "
 "app and process breakdown of these statistics"
@@ -50,15 +50,15 @@ msgstr ""
 "CPU, 메모리, 디스크, 네트워크, GPU 이용률을 감시하고 앱 및 프로세스별 통계를 "
 "받아봅니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:20
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:20
 msgid "Features:"
 msgstr "기능:"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:22
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:22
 msgid "Monitor overall or per-thread CPU usage"
 msgstr "CPU 전체 또는 스레드별 사용량을 감시합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:23
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:23
 msgid ""
 "See system process, thread, and handle count, uptime, clock speed (base and "
 "current), cache sizes"
@@ -66,23 +66,23 @@ msgstr ""
 "시스템 프로세스, 스레드, 핸들러 수, 가동 시간, 클록 주파수(기본 및 현재), 캐"
 "시 용량을 살펴봅니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:24
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:24
 msgid "Monitor RAM and Swap usage"
 msgstr "RAM 과 스왑 이용률을 감시합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:25
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:25
 msgid "See a breakdown how the memory is being used by the system"
 msgstr "시스템에서 메모리를 어떻게 사용하고 있는지 자세히 살펴봅니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:26
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:26
 msgid "Monitor Disk utilization and transfer rates"
 msgstr "디스크 이용률 및 데이터 전송률을 감시합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:27
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:27
 msgid "Monitor network utilization and transfer speeds"
 msgstr "네트워크 이용률 및 데이터 전송 속도를 감시합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:28
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:28
 msgid ""
 "See network interface information such as network card name, connection type "
 "(Wi-Fi or Ethernet), wireless speeds and frequency, hardware address, IP "
@@ -91,7 +91,7 @@ msgstr ""
 "네트워크 카드 이름, 연결 형태(Wi-Fi 또는 이더넷), 무선 연결 속도 및 주파수, "
 "하드웨어 주소, IP 주소 등의 네트워크 인터페이스 정보를 살펴봅니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:31
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:31
 msgid ""
 "Monitor overall GPU usage, video encoder and decoder usage, memory usage and "
 "power consumption, powered by the popular NVTOP project"
@@ -99,37 +99,37 @@ msgstr ""
 "대중적인 NVTOP 프로젝트를 활용하여 전체 GPU 사용량, 비디오 인코더 및 디코더 "
 "사용 상태, 메모리 사용량, 전력 소모 상태를 감시합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:34
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:34
 msgid "Monitor system fans"
 msgstr "시스템 팬 사용량 감시"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:35
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:35
 msgid "See a breakdown of resource usage by app and process"
 msgstr "앱과 프로세스별 자원 이용률을 자세히 살펴봅니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:36
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:36
 msgid "Supports a minified summary view for simple monitoring"
 msgstr "감시 정보를 간단하게 보여주는 소형화 요약 보기 창을 지원합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:37
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:37
 msgid ""
 "Use hardware accelerated rendering for all the graphs in an effort to reduce "
 "CPU and overall resource usage"
 msgstr "CPU와 전체 자원 사용을 줄이려 모든 그래프를 하드웨어 가속 렌더링합니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:40
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:40
 msgid "Uses GTK4 and Libadwaita"
 msgstr "GTK4와 Libadwaita를 활용했습니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:41
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:41
 msgid "Written in Rust"
 msgstr "Rust로 작성됨"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:43
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:43
 msgid "Limitations (there is ongoing work to overcome all of these):"
 msgstr "제약 사항 (앞으로 해결할 작업 중인 문제):"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:45
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:45
 msgid ""
 "Intel GPU monitoring is only supported for Broadwell and later GPUs; and "
 "does not support VRAM, power, or temperature monitoring"
@@ -137,7 +137,7 @@ msgstr ""
 "인텔 GPU 모니터링은 브로드웰 이후 GPU 에서만 지원합니다. 그리고 VRAM, 전원, "
 "온도 모니터링은 지원하지 않습니다"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:48
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:48
 msgid ""
 "When using Linux Mint/Cinnamon, launched applications may not show up in the "
 "\"Applications\" section (Upstream issue: https://github.com/linuxmint/"
@@ -147,217 +147,217 @@ msgstr ""
 "지 않을 수 있습니다 (업스트림 문제: https://github.com/linuxmint/cinnamon/"
 "issues/12015)"
 
-#: data/io.missioncenter.MissionCenter.metainfo.xml.in:52
+#: data/io.github.stephenlovino.TaskManager.metainfo.xml.in:52
 msgid "Comments, suggestions, bug reports and contributions welcome"
 msgstr "첨언, 제안, 문제 보고, 기여를 환영합니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:46
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:46
 msgid "Which page is shown on application startup"
 msgstr "이 페이지는 앱을 시작할 때 나타납니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:51
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:51
 msgid "Interface Style"
 msgstr "인터페이스 스타일"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:52
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:52
 msgid "If light or dark interface style should be used"
 msgstr "라이트나 다크 인터페이스 스타일의 사용 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:58
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:58
 msgid "DEPRECATED! NO LONGER IN USE!"
 msgstr "오래되었습니다! 더이상 사용하지 마십시오!"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:64
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:64
 msgid ""
 "How fast should the data be refreshed and the UI updated (in increments of "
 "50ms)"
 msgstr "데이터를 새로 고치고 인터페이스를 업데이트하는 속도 (50ms 단위로 증가)"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:70
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:70
 msgid "How many points should be displayed on each chart?"
 msgstr "각 차트별로 표시할 점의 갯수는 얼마나 됩니까?"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:75
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:75
 msgid "Whether or not to use bits or bytes (default) for memory"
 msgstr "메모리 표기에 비트 또는 바이트(기본값) 단위를 사용할지 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:80
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:80
 msgid "Whether or not to use base-10 or base-2 (default) for memory"
 msgstr "메모리 표기에 10진수 또는 2진수(기본값)를 사용할지 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:85
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:85
 msgid "Whether or not to use bits or bytes (default) for drive speed + size"
 msgstr "드라이브 속도와 용량 표기에 비트 또는 바이트(기본값) 단위를 사용할지 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:90
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:90
 msgid ""
 "Whether or not to use base-10 or base-2 (default) for drive speed + size"
 msgstr "드라이브 속도와 용량 표기에 10진수 또는 2진수(기본값)를 사용할지 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:95
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:95
 msgid "Whether or not to use bits (default) or Bytes for network speed"
 msgstr "네트워크 속도에 비트(기본값) 또는 바이트 단위를 사용할지 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:100
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:100
 msgid "Whether or not to use base-10 (default) or base-2 for network speed"
 msgstr "네트워크 속도에 10진수(기본값) 또는 2진수를 사용할지 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:105
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:105
 msgid ""
 "Whether to set graph max to interface max (false) or the max observed (true)"
 msgstr ""
 "인터페이스의 최대치로 그래프를 맞출지(false) 또는 관측값의 최대치로 그래프를 "
 "맞출지(true)"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:110
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:110
 #: resources/ui/preferences/apps_services_page.blp:31
 msgid "Parent and child process stats are shown individually or merged upwards"
 msgstr ""
 "상위 하위 프로세스 상태를 개별 표시하거나 상위 프로세스에 합쳐서 나타냅니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:115
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:115
 msgid "Column sorting is persisted across app restarts"
 msgstr "열 정렬 상태는 앱을 다시 시작해도 그대로 유지합니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:120
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:120
 msgid "Column order is persisted across app restarts"
 msgstr "열 순서는 앱을 다시 시작해도 그대로 유지합니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:125
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:125
 msgid ""
 "Show CPU usage for Apps and Processes scaled to the number of available cores"
 msgstr "앱과 프로세스에 대한 CPU 사용량을 코어의 수에 맞게 조정합니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:130
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:130
 msgid "Show a separator between each column in the Apps view"
 msgstr "앱 뷰에서 열 사이에 구분선을 넣습니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:135
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:135
 msgid "Gray out values that equal zero in the Apps view"
 msgstr "앱 뷰에서 0에 대응하는 값을 음영으로 처리합니다"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:140
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:140
 msgid "The column name by which the Apps page view is sorted"
 msgstr "앱 페이지 보기를 정렬할 열 이름"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:145
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:145
 msgid "The sorting direction of the Apps page view"
 msgstr "앱 페이지 보기 정렬 순서"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:150
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:150
 msgid "The order of columns in the Apps page view"
 msgstr "앱 페이지 보기에서 열의 순서"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:155
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:155
 msgid "The column name by which the Services page view is sorted"
 msgstr "서비스 페이지 보기를 정렬할 열 이름"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:160
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:160
 msgid "The sorting direction of the Services page view"
 msgstr "서비스 페이지 보기의 정렬 방향"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:165
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:165
 msgid "The order of columns in the Services page view"
 msgstr "서비스 페이지 보기의 열 순서"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:171
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:171
 msgid "Which graph is shown on the CPU performance page"
 msgstr "CPU 성능 페이지에 나타낼 그래프"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:177
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:177
 msgid "Which graph is shown on the bottom graph of the CPU performance page"
 msgstr "CPU 성능 페이지 하단에 나타낼 그래프"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:182
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:182
 msgid "Show kernel times in the CPU graphs"
 msgstr "CPU 그래프에서 커널 시간 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:187
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:187
 msgid "Which page is shown on application startup, in the performance tab"
 msgstr "앱 시작시 성능 탭에서 나타낼 페이지"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:193
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:193
 msgid "Should performance graphs be smooth or jagged"
 msgstr "성능 그래프가 부드럽거나 뾰족할지 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:198
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:198
 msgid "Should graphs be animated"
 msgstr "그래프 애니메이션 사용 여부"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:203
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:203
 msgid "Show CPU information by default"
 msgstr "CPU 정보를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:208
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:208
 msgid "Show memory information by default"
 msgstr "메모리 정보를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:213
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:213
 #: resources/ui/preferences/performance_page.blp:70
 msgid "Show disk information by default"
 msgstr "디스크 정보를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:218
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:218
 #: resources/ui/preferences/performance_page.blp:75
 msgid "Show network information by default"
 msgstr "네트워크 정보를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:223
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:223
 msgid "Show wired network devices by default"
 msgstr "유선 네트워크 디바이스를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:228
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:228
 msgid "Show wireless network devices by default"
 msgstr "무선 네트워크 디바이스를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:233
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:233
 msgid "Show VPN network devices by default"
 msgstr "VPN 네트워크 디바이스를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:238
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:238
 msgid "Show virtual network devices (Docker, Multipass, Bridge) by default"
 msgstr "가상 네트워크 디바이스(도커, 멀티패스, 브리지)를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:243
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:243
 msgid "Show other network devices (Bluetooth, InfiniBand, WWAN) by default"
 msgstr "기타 네트워크 디바이스(블루투스, 인피니밴드, WWAN)을 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:248
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:248
 #: resources/ui/preferences/performance_page.blp:103
 msgid "Show GPU information by default"
 msgstr "GPU 정보를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:253
-#: data/io.missioncenter.MissionCenter.gschema.xml:258
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:253
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:258
 #: resources/ui/preferences/performance_page.blp:108
 msgid "Show fan information by default"
 msgstr "팬 정보를 기본으로 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:263
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:263
 msgid "Show the mem composition widget"
 msgstr "메모리 구성 위젯 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:268
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:268
 msgid "Show the swap graph"
 msgstr "스왑 그래프 보이기"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:274
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:274
 msgid "Middle Graph's Content and visibility"
 msgstr "중앙 그래프의 내용 및 가시성"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:280
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:280
 msgid "Bottom Graph's Content and visibility"
 msgstr "하단 그래프의 내용 및 가시성"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:286
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:286
 msgid "The ordering of entries in the application sidebar"
 msgstr "애플리케이션 사이드바의 항목 정렬"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:292
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:292
 msgid "Graphs that should be hidden in the application sidebar"
 msgstr "애플리케이션 사이드바에서 숨길 그래프"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:297
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:297
 msgid ""
 "Per-device visibility overrides (semicolon-separated name:show or name:hide "
 "entries)"
@@ -365,7 +365,7 @@ msgstr ""
 "디바이스별 가시성 오버라이드 (세미콜론으로 구분된 이름:show 또는 이름:hide "
 "목록)"
 
-#: data/io.missioncenter.MissionCenter.gschema.xml:302
+#: data/io.github.stephenlovino.TaskManager.gschema.xml:302
 msgid "If it's your first time running Mission Center"
 msgstr "미션 센터를 처음으로 실행하셨다면"
 

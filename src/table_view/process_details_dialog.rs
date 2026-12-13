@@ -33,7 +33,7 @@ mod imp {
 
     #[derive(gtk::CompositeTemplate)]
     #[template(
-        resource = "/io/missioncenter/MissionCenter/ui/table_view/process_details_dialog.ui"
+        resource = "/io/github/stephenlovino/TaskManager/ui/table_view/process_details_dialog.ui"
     )]
     pub struct ProcessDetailsDialog {
         #[template_child]

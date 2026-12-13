@@ -25,7 +25,7 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
     height-request: 400;
     default-width: 1100;
     default-height: 720;
-    title: "Mission Center";
+    title: _("Task Manager");
     summary-mode: bind performance_page.summary-mode;
     collapse-threshold: 1000;
 
@@ -44,7 +44,7 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
           margin-start: 10;
 
           Image {
-            icon-name: "io.missioncenter.MissionCenter";
+            icon-name: "io.github.stephenlovino.TaskManager";
             pixel-size: 16;
           }
 
@@ -579,7 +579,7 @@ menu primary_menu {
 
     section {
         item {
-            label: _("_About Mission Center");
+            label: _("_About Task Manager");
             action: "app.about";
         }
     }

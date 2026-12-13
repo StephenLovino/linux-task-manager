@@ -44,7 +44,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePageFan)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/fan.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/fan.ui")]
     pub struct PerformancePageFan {
         #[template_child]
         pub title_fan_name: TemplateChild<gtk::Label>,
@@ -188,12 +188,12 @@ mod imp {
 
             if let Some(legend_send) = this.legend_speed.get() {
                 legend_send
-                    .set_resource(Some("/io/missioncenter/MissionCenter/line-solid-net.svg"));
+                    .set_resource(Some("/io/github/stephenlovino/TaskManager/line-solid-net.svg"));
             }
 
             if let Some(legend_pwm) = this.legend_pwm.get() {
                 legend_pwm
-                    .set_resource(Some("/io/missioncenter/MissionCenter/line-dashed-net.svg"));
+                    .set_resource(Some("/io/github/stephenlovino/TaskManager/line-dashed-net.svg"));
             }
 
             if let Some(temp_name) = &fan.temp_name {
@@ -364,7 +364,7 @@ mod imp {
             Self::configure_context_menu(&this);
 
             let sidebar_content_builder = gtk::Builder::from_resource(
-                "/io/missioncenter/MissionCenter/ui/performance_page/fan_details.ui",
+                "/io/github/stephenlovino/TaskManager/ui/performance_page/fan_details.ui",
             );
 
             let _ = self.infobar_content.set(

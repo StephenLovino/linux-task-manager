@@ -44,7 +44,7 @@ slots:
   mission-center:
     interface: dbus
     bus: session
-    name: io.missioncenter.MissionCenter
+    name: io.github.stephenlovino.TaskManager
 
 apps:
   mission-center:
@@ -64,8 +64,8 @@ apps:
       - udisks2
     extensions: [ gnome ]
     command: usr/bin/missioncenter
-    common-id: io.missioncenter.MissionCenter
-    desktop: usr/share/applications/io.missioncenter.MissionCenter.desktop
+    common-id: io.github.stephenlovino.TaskManager
+    desktop: usr/share/applications/io.github.stephenlovino.TaskManager.desktop
 
 parts:
   mission-center:
@@ -73,4 +73,4 @@ parts:
     source: .
     override-prime: |
       cp -r $SNAPCRAFT_PART_SRC/snap/local/usr $SNAPCRAFT_PRIME/
-      sed -i 's|Icon=.*|Icon=usr/share/icons/hicolor/scalable/apps/io.missioncenter.MissionCenter.svg|g' $SNAPCRAFT_PRIME/usr/share/applications/io.missioncenter.MissionCenter.desktop
+      sed -i 's|Icon=.*|Icon=usr/share/icons/hicolor/scalable/apps/io.github.stephenlovino.TaskManager.svg|g' $SNAPCRAFT_PRIME/usr/share/applications/io.github.stephenlovino.TaskManager.desktop

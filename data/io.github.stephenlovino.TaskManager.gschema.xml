@@ -28,7 +28,7 @@
         <value nick="dark" value="4"/>
     </enum>
 
-    <schema id="io.missioncenter.MissionCenter" path="/io/missioncenter/MissionCenter/">
+    <schema id="io.github.stephenlovino.TaskManager" path="/io/github/stephenlovino/TaskManager/">
         <key name="window-width" type="i">
             <default>600</default>
         </key>
@@ -299,7 +299,7 @@
 
         <key name="first-time-running" type="b">
             <default>true</default>
-            <summary>If it's your first time running Mission Center</summary>
+            <summary>If it's your first time running Task Manager</summary>
         </key>
     </schema>
 </schemalist>

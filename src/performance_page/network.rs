@@ -42,7 +42,7 @@ mod imp {
     #[derive(Properties)]
     #[properties(wrapper_type = super::PerformancePageNetwork)]
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/performance_page/network.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/network.ui")]
     pub struct PerformancePageNetwork {
         #[template_child]
         pub title_connection_type: TemplateChild<gtk::Label>,
@@ -306,12 +306,12 @@ mod imp {
 
             if let Some(legend_send) = this.legend_send.get() {
                 legend_send
-                    .set_resource(Some("/io/missioncenter/MissionCenter/line-dashed-net.svg"));
+                    .set_resource(Some("/io/github/stephenlovino/TaskManager/line-dashed-net.svg"));
             }
 
             if let Some(legend_recv) = this.legend_recv.get() {
                 legend_recv
-                    .set_resource(Some("/io/missioncenter/MissionCenter/line-solid-net.svg"));
+                    .set_resource(Some("/io/github/stephenlovino/TaskManager/line-solid-net.svg"));
             }
 
             this.interface_name.replace(interface_name);
@@ -609,7 +609,7 @@ mod imp {
             Self::configure_context_menu(&this);
 
             let sidebar_content_builder = gtk::Builder::from_resource(
-                "/io/missioncenter/MissionCenter/ui/performance_page/network_details.ui",
+                "/io/github/stephenlovino/TaskManager/ui/performance_page/network_details.ui",
             );
 
             let _ = self.infobar_content.set(

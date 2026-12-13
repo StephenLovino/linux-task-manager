@@ -42,7 +42,7 @@ mod imp {
     use super::*;
 
     #[derive(gtk::CompositeTemplate)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/apps_page/page.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/apps_page/page.ui")]
     pub struct AppsPage {
         #[template_child]
         pub h1: TemplateChild<gtk::Label>,

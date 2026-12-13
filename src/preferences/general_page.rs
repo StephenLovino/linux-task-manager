@@ -34,7 +34,7 @@ mod imp {
     use super::*;
 
     #[derive(gtk::CompositeTemplate, Default)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/preferences/general_page.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/preferences/general_page.ui")]
     pub struct PreferencesGeneralPage {
         #[template_child]
         pub update_interval: TemplateChild<SpinRow>,

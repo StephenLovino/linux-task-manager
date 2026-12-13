@@ -30,7 +30,7 @@ mod imp {
 
     #[derive(gtk::CompositeTemplate)]
     #[template(
-        resource = "/io/missioncenter/MissionCenter/ui/performance_page/disk_smart_failure_dialog.ui"
+        resource = "/io/github/stephenlovino/TaskManager/ui/performance_page/disk_smart_failure_dialog.ui"
     )]
     pub struct SmartFailureDialog {}
 

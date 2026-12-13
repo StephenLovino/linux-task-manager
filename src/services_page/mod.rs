@@ -40,7 +40,7 @@ mod imp {
 
     #[derive(Properties, gtk::CompositeTemplate)]
     #[properties(wrapper_type = super::ServicesPage)]
-    #[template(resource = "/io/missioncenter/MissionCenter/ui/services_page/page.ui")]
+    #[template(resource = "/io/github/stephenlovino/TaskManager/ui/services_page/page.ui")]
     pub struct ServicesPage {
         #[property(get, set)]
         collapsed: RefCell<bool>,
