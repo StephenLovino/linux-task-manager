@@ -97,10 +97,12 @@ pub fn hybrid_pss(pid: u32, maps: &MemoryMaps) -> Option<(u64, u64)> {
     };
     let amortized_file = (status.rss_file as f64 / share.max(1.0)) as u64;
 
-    Some((
-        status.rss_anon + status.rss_shmem + amortized_file,
-        status.vm_swap,
-    ))
+    // Like Windows' "Memory" column (private working set): leave out pages of files the
+    // process has mapped (program files, or a 15 GB model it reads). Those are cache the
+    // system can drop at any time, and counting them made one app show "16 GiB" while the
+    // whole PC used 6 GB.
+    let _ = amortized_file;
+    Some((status.rss_anon + status.rss_shmem, status.vm_swap))
 }
 
 #[derive(Clone, Debug, Default)]
