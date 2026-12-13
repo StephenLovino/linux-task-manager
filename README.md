@@ -2,7 +2,7 @@
 
 A Windows 11 Task Manager-style system monitor for Linux (GTK 4 / libadwaita).
 
-![Performance](screenshots/performance.png)
+![GPU performance](screenshots/gpu.png)
 
 ## Features
 
