@@ -34,6 +34,107 @@ const APP_IGNORELIST: &[&str] = &[
     "org.codeberg.dnkl.footclient",
 ];
 
+/// Task Manager: count every process an app started, like Windows does.
+///
+/// GNOME puts each launched app in its own `app-*.scope` cgroup. When the
+/// matcher only finds a small helper of an app (Chrome and Electron apps whose
+/// cgroup name points at a hidden desktop entry), add every other process of
+/// that same launch scope to the app. Terminal shells live in `vte-spawn-*`
+/// scopes and are left alone.
+fn include_launch_scope(apps: &mut [App]) {
+    use std::collections::HashSet;
+
+    let mut claimed: HashSet<u32> = apps.iter().flat_map(|a| a.pids.iter().copied()).collect();
+    let mut used_scopes: HashSet<String> = HashSet::new();
+
+    for app in apps.iter_mut() {
+        let mut scopes = Vec::new();
+        for pid in &app.pids {
+            if let Some(scope) = launch_scope_of(*pid) {
+                if !scopes.contains(&scope) {
+                    scopes.push(scope);
+                }
+            }
+        }
+
+        // Chromium-based apps move themselves from GNOME's launch scope
+        // (app-gnome-<id>-<pid>.scope) into a scope of their own with the
+        // same launch pid (app-<other id>-<pid>.scope). Follow them there.
+        let mut siblings = Vec::new();
+        for scope in &scopes {
+            for sibling in sibling_scopes(scope) {
+                if !scopes.contains(&sibling) && !siblings.contains(&sibling) {
+                    siblings.push(sibling);
+                }
+            }
+        }
+        scopes.extend(siblings);
+
+        for scope in scopes {
+            if !used_scopes.insert(scope.clone()) {
+                continue;
+            }
+            let mut pids = Vec::new();
+            pids_in_cgroup(std::path::Path::new(&format!("/sys/fs/cgroup{scope}")), &mut pids);
+            for pid in pids {
+                if claimed.insert(pid) {
+                    app.pids.push(pid);
+                }
+            }
+        }
+        app.pids.sort_unstable();
+    }
+}
+
+fn launch_scope_of(pid: u32) -> Option<String> {
+    let cgroup = std::fs::read_to_string(format!("/proc/{pid}/cgroup")).ok()?;
+    let path = cgroup.lines().find_map(|l| l.strip_prefix("0::"))?.trim();
+    let name = path.rsplit('/').next()?;
+    if path.contains("/app.slice/") && name.starts_with("app-") && name.ends_with(".scope") {
+        Some(path.to_string())
+    } else {
+        None
+    }
+}
+
+fn sibling_scopes(scope: &str) -> Vec<String> {
+    let Some((parent, name)) = scope.rsplit_once('/') else {
+        return Vec::new();
+    };
+    let Some(launch_pid) = name
+        .strip_suffix(".scope")
+        .and_then(|n| n.rsplit_once('-'))
+        .map(|(_, pid)| pid)
+        .filter(|pid| !pid.is_empty() && pid.bytes().all(|b| b.is_ascii_digit()))
+    else {
+        return Vec::new();
+    };
+    let suffix = format!("-{launch_pid}.scope");
+
+    let Ok(entries) = std::fs::read_dir(format!("/sys/fs/cgroup{parent}")) else {
+        return Vec::new();
+    };
+    entries
+        .flatten()
+        .filter_map(|e| e.file_name().into_string().ok())
+        .filter(|n| n != name && n.starts_with("app-") && n.ends_with(&suffix))
+        .map(|n| format!("{parent}/{n}"))
+        .collect()
+}
+
+fn pids_in_cgroup(dir: &std::path::Path, out: &mut Vec<u32>) {
+    if let Ok(procs) = std::fs::read_to_string(dir.join("cgroup.procs")) {
+        out.extend(procs.lines().filter_map(|l| l.trim().parse::<u32>().ok()));
+    }
+    if let Ok(entries) = dir.read_dir() {
+        for entry in entries.flatten() {
+            if entry.file_type().map(|t| t.is_dir()).unwrap_or(false) {
+                pids_in_cgroup(&entry.path(), out);
+            }
+        }
+    }
+}
+
 struct ProcessNewType(Process);
 
 impl app_rummage::Process for ProcessNewType {
@@ -120,6 +221,8 @@ impl magpie_platform::apps::AppCache for AppCache {
                 pids: pids.drain(..).map(NonZero::<u32>::get).collect(),
             })
             .collect();
+
+        include_launch_scope(&mut self.apps);
 
         log::debug!(
             "PERF: Refreshed process information in {:?}",
