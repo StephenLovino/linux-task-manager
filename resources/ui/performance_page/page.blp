@@ -29,13 +29,44 @@ template $PerformancePage : Adw.BreakpointBin {
 
   Adw.OverlaySplitView page_content {
     sidebar-position: end;
-    min-sidebar-width: 240;
-    max-sidebar-width: 270;
+    min-sidebar-width: 0;
+    max-sidebar-width: 0;
 
-    sidebar: ScrolledWindow {
-      width-request: 270;
-      margin-start: 5;
-      margin-end: 5;
+    sidebar: Box {};
+
+    content: ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Box {
+      styles [
+        "tm-detail",
+      ]
+
+      orientation: vertical;
+      margin-start: 22;
+      margin-end: 22;
+
+    Stack content_stack {
+      vexpand: true;
+      height-request: 470;
+      transition-type: crossfade;
+
+      StackPage {
+        name: "placeholders";
+        child: $Placeholder {
+          profile: "performance-page-graph";
+        };
+      }
+
+      StackPage {
+        name: "content";
+        child: Stack page_stack {
+          margin-top: 14;
+
+          transition-type: crossfade;
+        };
+      }
+    }
 
       Stack info_stack {
         transition-type: crossfade;
@@ -50,33 +81,11 @@ template $PerformancePage : Adw.BreakpointBin {
         StackPage {
           name: "content";
           child: Adw.Bin info_bar {
-            margin-start: 5;
-            margin-end: 5;
+            halign: fill;
           };
         }
       }
-    };
-
-    content: Stack content_stack {
-      transition-type: crossfade;
-
-      StackPage {
-        name: "placeholders";
-        child: $Placeholder {
-          profile: "performance-page-graph";
-        };
-      }
-
-      StackPage {
-        name: "content";
-        child: Stack page_stack {
-          margin-top: 10;
-          margin-start: 10;
-          margin-end: 10;
-
-          transition-type: crossfade;
-        };
-      }
+      };
     };
   }
 }

@@ -854,7 +854,7 @@ mod imp {
 
             let cpu_usage = readings.cpu.total_usage_percent.round() as u32;
             let _ = write!(&mut buffer, "{}\n{}%", i18n("CPU"), cpu_usage);
-            self.cpu_column.set_title(Some(buffer.as_str()));
+            self.cpu_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
             buffer.clear();
 
@@ -875,7 +875,7 @@ mod imp {
             let memory_usage = memory_used as f32 * 100. / mem_total as f32;
             let memory_usage = memory_usage.round() as u32;
             let _ = write!(&mut buffer, "{}\n{}%", i18n("Memory"), memory_usage);
-            self.memory_column.set_title(Some(buffer.as_str()));
+            self.memory_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
             buffer.clear();
             let drive_usage = readings
@@ -886,7 +886,7 @@ mod imp {
                 .fold(0., f32::max);
             let drive_usage = drive_usage.round() as u32;
             let _ = write!(&mut buffer, "{}\n{}%", i18n("Drive"), drive_usage);
-            self.drive_column.set_title(Some(buffer.as_str()));
+            self.drive_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
             buffer.clear();
             if readings.mem_info.swap_total != 0 {
@@ -900,7 +900,7 @@ mod imp {
             } else {
                 let _ = write!(&mut buffer, "{}\n0%", i18n("Swap"));
             }
-            self.swap_column.set_title(Some(buffer.as_str()));
+            self.swap_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
             buffer.clear();
             if readings.running_processes.is_empty() {
@@ -915,16 +915,16 @@ mod imp {
 
                 let _ = write!(&mut buffer, "{}\n{}", i18n("Network"), label);
             }
-            self.network_usage_column.set_title(Some(buffer.as_str()));
+            self.network_usage_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
             buffer.clear();
             if readings.gpus.is_empty() {
                 let _ = write!(&mut buffer, "{}\n0%", i18n("GPU"));
-                self.gpu_usage_column.set_title(Some(buffer.as_str()));
+                self.gpu_usage_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
                 buffer.clear();
                 let _ = write!(&mut buffer, "{}\n0%", i18n("GPU Memory"));
-                self.gpu_memory_column.set_title(Some(buffer.as_str()));
+                self.gpu_memory_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
             } else {
                 let mut sum_util = 0.;
                 let mut sum_mem_used = 0.;
@@ -937,13 +937,13 @@ mod imp {
                 let gpu_usage = sum_util / readings.gpus.len() as f32;
                 let gpu_usage = gpu_usage.round() as u32;
                 let _ = write!(&mut buffer, "{}\n{}%", i18n("GPU"), gpu_usage);
-                self.gpu_usage_column.set_title(Some(buffer.as_str()));
+                self.gpu_usage_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
                 buffer.clear();
                 let gpu_mem_usage = sum_mem_used * 100. / sum_mem_total;
                 let gpu_mem_usage = gpu_mem_usage.round() as u32;
                 let _ = write!(&mut buffer, "{}\n{}%", i18n("GPU Memory"), gpu_mem_usage);
-                self.gpu_memory_column.set_title(Some(buffer.as_str()));
+                self.gpu_memory_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
             }
         }
 
@@ -1133,4 +1133,12 @@ fn select_item(model: &gtk::SelectionModel, id: &str) -> bool {
     }
 
     false
+}
+
+/// Windows 11 Task Manager puts the total on top and the column name under it ("15%" over "CPU").
+fn win11_title(title: &str) -> String {
+    match title.split_once('\n') {
+        Some((name, total)) => format!("{total}\n{name}"),
+        None => title.to_string(),
+    }
 }

@@ -511,6 +511,16 @@ impl magpie_platform::processes::ProcessCache for ProcessCache {
             process.usage_stats.memory_usage = memory;
             process.usage_stats.swap_usage = swap;
             process.task_count = task_count;
+            {
+                use std::os::unix::fs::MetadataExt;
+                let mut proc_dir = arrayvec::ArrayString::<32>::new();
+                let _ = std::fmt::Write::write_fmt(&mut proc_dir, format_args!("/proc/{pid}"));
+                if let Ok(meta) = std::fs::metadata(proc_dir.as_str()) {
+                    let uid = meta.uid();
+                    process.uid = Some(uid);
+                    process.user = Some(user_name(uid));
+                }
+            }
             stats.raw_stats.user_jiffies = utime;
             stats.raw_stats.kernel_jiffies = stime;
             stats.raw_stats.disk_read_bytes = io::read_bytes(&io_parsed);
@@ -550,4 +560,24 @@ impl magpie_platform::processes::ProcessCache for ProcessCache {
     fn cached_network_stats_error(&self) -> &Option<NetworkStatsError> {
         &self.network_stats_error
     }
+}
+
+/// Name for a user id, from /etc/passwd (read once; unknown ids show as the number).
+fn user_name(uid: u32) -> String {
+    use std::collections::HashMap;
+    use std::sync::OnceLock;
+    static USERS: OnceLock<HashMap<u32, String>> = OnceLock::new();
+    let users = USERS.get_or_init(|| {
+        std::fs::read_to_string("/etc/passwd")
+            .unwrap_or_default()
+            .lines()
+            .filter_map(|line| {
+                let mut f = line.split(':');
+                let name = f.next()?;
+                let uid = f.nth(1)?.parse::<u32>().ok()?;
+                Some((uid, name.to_string()))
+            })
+            .collect()
+    });
+    users.get(&uid).cloned().unwrap_or_else(|| uid.to_string())
 }

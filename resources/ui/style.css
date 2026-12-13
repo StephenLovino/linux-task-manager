@@ -97,3 +97,260 @@ preferencesgroup > box > box:last-child > list {
     background-size: 200% 100%;
     animation: mc-loading-shimmer 5s linear infinite;
 }
+
+/* ---- Windows 11 Task Manager look (fork: win11-task-manager-ui) ----
+   Dark values sampled from Windows 11 Task Manager; light values from its light theme. */
+window {
+  --tm-accent: #4cc2ff;
+  --tm-shell: #202020;
+  --tm-panel: #191919;
+  --tm-nav-hover: #2a2a2a;
+  --tm-nav-on: #2d2d2d;
+  --tm-row-hover: #222222;
+  --tm-row-on: #272727;
+  --tm-sep: #2c2c2c;
+  --tm-sub: #cfcfcf;
+}
+
+window.tm-light {
+  --tm-accent: #005fb8;
+  --tm-shell: #f3f3f3;
+  --tm-panel: #f9f9f9;
+  --tm-nav-hover: #eaeaea;
+  --tm-nav-on: #e5e5e5;
+  --tm-row-hover: #f0f0f0;
+  --tm-row-on: #e9e9e9;
+  --tm-sep: #e5e5e5;
+  --tm-sub: #5f5f5f;
+}
+
+window.background {
+  background-color: var(--tm-shell);
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Selawik", "Inter", "Noto Sans", sans-serif;
+}
+
+/* full-width title bar */
+.tm-titlebar {
+  background-color: var(--tm-shell);
+  box-shadow: none;
+  min-height: 46px;
+}
+
+.tm-app-title {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* left navigation rail */
+.tm-nav {
+  background-color: var(--tm-shell);
+}
+
+.tm-nav-item {
+  background-color: transparent;
+  background-image: none;
+  border-radius: 4px;
+  padding: 0 14px;
+  min-height: 36px;
+  font-weight: 400;
+  font-size: 14px;
+  box-shadow: none;
+  outline: none;
+}
+
+.tm-nav-item:hover {
+  background-color: var(--tm-nav-hover);
+}
+
+.tm-nav-item:checked {
+  background-color: var(--tm-nav-on);
+  /* the short accent pill on the left of the selected page */
+  background-image: linear-gradient(to right, var(--tm-accent) 3px, transparent 3px);
+  background-size: 100% 16px;
+  background-position: left center;
+  background-repeat: no-repeat;
+  color: inherit;
+}
+
+.tm-hamburger:checked {
+  background-color: transparent;
+  background-image: none;
+}
+
+.tm-nav-item image {
+  -gtk-icon-size: 16px;
+}
+
+/* content panel: darker, rounded top-left corner, hairline border.
+   Point libadwaita's own pane colors at the panel color so no pane draws its own grey. */
+overlay-split-view.tm-panel {
+  --sidebar-bg-color: var(--tm-panel);
+  --secondary-sidebar-bg-color: var(--tm-panel);
+  --view-bg-color: var(--tm-panel);
+  --window-bg-color: var(--tm-panel);
+  --headerbar-bg-color: var(--tm-panel);
+  --headerbar-shade-color: transparent;
+  --sidebar-shade-color: transparent;
+  --sidebar-border-color: transparent;
+  background-color: var(--tm-panel);
+  border-top-left-radius: 8px;
+  border-top: 1px solid var(--tm-sep);
+  border-left: 1px solid var(--tm-sep);
+}
+
+overlay-split-view.tm-panel headerbar,
+overlay-split-view.tm-panel toolbarview,
+overlay-split-view.tm-panel .sidebar-pane,
+overlay-split-view.tm-panel .content-pane {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+}
+
+/* the page header row ("Performance" ... actions) with a separator under it */
+overlay-split-view.tm-panel headerbar {
+  min-height: 50px;
+  border-bottom: 1px solid var(--tm-sep);
+}
+
+overlay-split-view.tm-panel > .sidebar-pane {
+  border-right: none;
+}
+
+.tm-page-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+/* Performance: device list */
+overlay-split-view.tm-panel .navigation-sidebar {
+  background-color: transparent;
+  padding: 4px;
+}
+
+overlay-split-view.tm-panel .navigation-sidebar > row {
+  border-radius: 4px;
+  margin: 0 0 2px 0;
+  padding: 2px 4px;
+  background-color: transparent;
+}
+
+overlay-split-view.tm-panel .navigation-sidebar > row:hover {
+  background-color: var(--tm-row-hover);
+}
+
+overlay-split-view.tm-panel .navigation-sidebar > row:selected {
+  background-color: var(--tm-row-on);
+}
+
+.tm-device-name {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.tm-device-sub {
+  font-size: 12px;
+  color: var(--tm-sub);
+}
+
+/* Performance: detail pane */
+.tm-detail .title-1 {
+  font-size: 30px;
+  font-weight: 300;
+}
+
+.tm-detail .title-3 {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.tm-detail .caption {
+  font-size: 12px;
+  color: var(--tm-sub);
+}
+
+.tm-detail .title-4 {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* Processes / Services tables, Win11 style */
+.tm-table-page frame {
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--tm-sep);
+}
+
+.tm-table-page columnview,
+.tm-table-page columnview > listview,
+.tm-table-page scrolledwindow {
+  background-color: var(--tm-panel);
+}
+
+.tm-table-page columnview > header > button {
+  font-size: 12px;
+  font-weight: 400;
+  padding: 6px 10px;
+  border-right: 1px solid var(--tm-sep);
+  background: none;
+}
+
+.tm-table-page columnview > listview > row {
+  min-height: 30px;
+  border-radius: 0;
+}
+
+.tm-table-page columnview > listview > row:hover {
+  background-color: var(--tm-row-hover);
+}
+
+.tm-table-page columnview > listview > row:selected {
+  background-color: var(--tm-nav-on);
+}
+
+.tm-toolbar button {
+  background-color: transparent;
+  font-weight: 400;
+}
+
+.tm-toolbar button:hover {
+  background-color: var(--tm-nav-hover);
+}
+
+/* heat map (dark): faint yellow up to orange, like Windows 11 */
+columnview cell.tm-heat-0 { background-color: rgb(255 210 0 / 6%); }
+columnview cell.tm-heat-1 { background-color: rgb(255 210 0 / 13%); }
+columnview cell.tm-heat-2 { background-color: rgb(255 200 0 / 22%); }
+columnview cell.tm-heat-3 { background-color: rgb(255 180 0 / 34%); }
+columnview cell.tm-heat-4 { background-color: rgb(255 150 0 / 48%); }
+columnview cell.tm-heat-5 { background-color: rgb(255 110 0 / 62%); }
+
+window.tm-light columnview cell.tm-heat-0 { background-color: #fff9e0; }
+window.tm-light columnview cell.tm-heat-1 { background-color: #fff4c4; }
+window.tm-light columnview cell.tm-heat-2 { background-color: #ffe9a0; }
+window.tm-light columnview cell.tm-heat-3 { background-color: #ffd97a; }
+window.tm-light columnview cell.tm-heat-4 { background-color: #ffc25c; }
+window.tm-light columnview cell.tm-heat-5 { background-color: #ffa63d; }
+
+/* group rows ("Apps", "Processes") are plain bold text in Win11, not a colored band */
+.tm-table-page columnview > listview > row:not(:selected) {
+  background-color: transparent;
+}
+
+.tm-table-page columnview > listview > row:hover:not(:selected) {
+  background-color: var(--tm-row-hover);
+}
+
+.tm-table-page columnview > header > button label {
+  font-size: 12px;
+}
+
+.tm-status {
+  font-size: 12px;
+  color: var(--tm-sub);
+}
+
+.tm-table-page .tm-toolbar {
+  min-height: 34px;
+}

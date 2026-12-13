@@ -58,6 +58,9 @@ message Process {
   required ProcessUsageStats usage_stats = 7;
   required uint64 task_count = 8;
   repeated uint32 children = 9;
+  // owner of the process (fork: used by the Users and Details pages)
+  optional uint32 uid = 10;
+  optional string user = 11;
 }
 
 message TerminateProcessesRequest {

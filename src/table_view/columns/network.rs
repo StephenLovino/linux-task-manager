@@ -53,4 +53,5 @@ pub fn label_formatter(label: &LabelCell, value: glib::Value) {
         crate::to_human_readable_nice(network_usage, &DataType::NetworkBytesPerSecond).as_str(),
     );
     set_label_zero(label, network_usage);
+    super::set_heat(label, network_usage, [10240., 102400., 1048576., 10485760., 52428800.]);
 }

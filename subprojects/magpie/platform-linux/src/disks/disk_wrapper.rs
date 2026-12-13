@@ -205,6 +205,8 @@ pub struct DiskWrapper {
     pub partition_groups: Vec<PartitionGrouper>,
     pub is_system: bool,
     stream_listeners: StreamListener,
+    /// (UDisks temperature in K it was computed for, corrected temperature in K) - see get_temperature()
+    ata_temp_fix: Option<(f64, Option<f64>)>,
 
     pub disk: Disk,
     pub stats: Stats,
@@ -221,6 +223,7 @@ impl DiskWrapper {
             drive_ata: None,
             nvme_controller: None,
             nvme_namespace: None,
+            ata_temp_fix: None,
             partition_groups: Vec::new(),
             is_system: false,
             stream_listeners: Default::default(),
@@ -714,14 +717,59 @@ impl DiskWrapper {
             return Some(temperature);
         }
 
-        poll_wrapper!(
+        let udisks_temp = poll_wrapper!(
             self.drive_ata,
             self.stream_listeners.ata_temp_change_stream,
             cached_smart_temperature,
             smart_temperature
-        )
-        .map(|f| (f * 1000.) as u32)
-        .and_then(|v| if v == 0 { None } else { Some(v) })
+        );
+
+        // libatasmart (behind UDisks' SmartTemperature) treats ATA attribute 231 as a temperature, but on many SSDs
+        // 231 is vendor-specific "SSD life left": a drive with 97% life left then shows 97 C. When the reported
+        // temperature is attribute 231 and attribute 194 (Temperature_Celsius) disagrees by more than 10 K with a
+        // plausible value, use 194. Recomputed only when UDisks' value changes (the attribute read is a D-Bus call).
+        if let (Some(t), Some(ata)) = (udisks_temp, self.drive_ata.as_ref()) {
+            let stale = match self.ata_temp_fix {
+                Some((last_t, _)) => (last_t - t).abs() > 0.01,
+                None => true,
+            };
+            if stale {
+                let fixed = ata
+                    .smart_get_attributes(HashMap::new())
+                    .await
+                    .ok()
+                    .and_then(|attrs| {
+                        let kelvin = |id: u8| {
+                            attrs
+                                .iter()
+                                .find(|a| a.0 == id && a.7 == 4)
+                                .map(|a| a.6 as f64 / 1000.)
+                        };
+                        match (kelvin(231), kelvin(194)) {
+                            (Some(a231), Some(a194))
+                                if (a231 - t).abs() < 0.6
+                                    && (a231 - a194).abs() > 10.
+                                    && a194 > 263.15
+                                    && a194 < 373.15 =>
+                            {
+                                Some(a194)
+                            }
+                            _ => None,
+                        }
+                    });
+                if let Some(f) = fixed {
+                    log::info!("{}: using ATA attribute 194 ({:.0} C) instead of 231 ({:.0} C) for the temperature", self.disk_id, f - 273.15, t - 273.15);
+                }
+                self.ata_temp_fix = Some((t, fixed));
+            }
+            if let Some((_, Some(fixed))) = self.ata_temp_fix {
+                return Some((fixed * 1000.) as u32);
+            }
+        }
+
+        udisks_temp
+            .map(|f| (f * 1000.) as u32)
+            .and_then(|v| if v == 0 { None } else { Some(v) })
     }
 
     pub fn create_stats(&self) -> Stats {

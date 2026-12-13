@@ -25,10 +25,14 @@ template $ServicesPage : Box {
   orientation: vertical;
 
   Adw.Clamp {
-    margin-start: 20;
-    margin-end: 20;
-    margin-top: 20;
-    margin-bottom: 20;
+    styles [
+      "tm-table-page",
+    ]
+
+    margin-start: 0;
+    margin-end: 0;
+    margin-top: 0;
+    margin-bottom: 0;
 
     maximum-size: 3000;
 
@@ -49,11 +53,19 @@ template $ServicesPage : Box {
           spacing: 10;
 
           Box top_legend {
+            styles [
+              "tm-toolbar",
+            ]
+
             hexpand: true;
+            margin-top: 8;
+            margin-start: 12;
+            margin-end: 12;
 
             Box {
               orientation: vertical;
               spacing: 5;
+              visible: false;
               hexpand: true;
               halign: start;
               valign: center;

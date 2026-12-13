@@ -23,9 +23,14 @@ using Gtk 4.0;
 template $SummaryGraph: Box {
   orientation: vertical;
 
-  margin-top: 10;
-  margin-bottom: 10;
-  margin-end: 10;
+  styles [
+    "tm-device",
+  ]
+
+  margin-top: 4;
+  margin-bottom: 4;
+  margin-start: 2;
+  margin-end: 8;
 
   Box {
     spacing: 10;
@@ -42,8 +47,13 @@ template $SummaryGraph: Box {
     }
 
     $GraphWidget graph_widget {
-        width-request: 80;
-        height-request: 50;
+        styles [
+          "tm-thumb",
+        ]
+
+        width-request: 70;
+        height-request: 46;
+        valign: center;
 
         data-points: 60;
         grid-visible: false;
@@ -51,17 +61,22 @@ template $SummaryGraph: Box {
 
     Box {
       orientation: vertical;
-      spacing: 3;
-      width-request: 145;
+      spacing: 1;
+      width-request: 190;
+      valign: center;
 
       Label label_heading {
+        styles [
+          "tm-device-name",
+        ]
+
         halign: start;
         ellipsize: end;
       }
 
       Label label_info1 {
         styles [
-          "caption",
+          "tm-device-sub",
         ]
 
         halign: start;
@@ -70,7 +85,7 @@ template $SummaryGraph: Box {
 
       Label label_info2 {
         styles [
-          "caption",
+          "tm-device-sub",
         ]
 
         halign: start;

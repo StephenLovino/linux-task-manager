@@ -31,6 +31,7 @@ use gtk::glib::{g_debug, ControlFlow};
 use gtk::{gdk, gio, glib};
 
 use crate::application::INTERVAL_STEP;
+use crate::i18n::i18n;
 use crate::performance_page::widgets::AnimationFrame;
 use crate::widgets::ListCell;
 use crate::widgets::Placeholder;
@@ -310,6 +311,31 @@ mod imp {
         pub search_button: TemplateChild<gtk::ToggleButton>,
         #[template_child]
         pub stack: TemplateChild<adw::ViewStack>,
+        #[template_child]
+        pub nav_processes: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub nav_performance: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub nav_services: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub page_title: TemplateChild<gtk::Label>,
+        #[template_child]
+        pub nav_history: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub nav_startup: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub nav_users: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub nav_details: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
+        pub history_bin: TemplateChild<adw::Bin>,
+        #[template_child]
+        pub startup_bin: TemplateChild<adw::Bin>,
+        #[template_child]
+        pub users_bin: TemplateChild<adw::Bin>,
+        #[template_child]
+        pub details_bin: TemplateChild<adw::Bin>,
+        pub extra_pages: RefCell<Option<crate::extra_pages::ExtraPages>>,
 
         #[property(get)]
         performance_page_active: Cell<bool>,
@@ -363,6 +389,19 @@ mod imp {
                 header_search_entry: TemplateChild::default(),
                 search_button: TemplateChild::default(),
                 stack: TemplateChild::default(),
+                nav_processes: TemplateChild::default(),
+                nav_performance: TemplateChild::default(),
+                nav_services: TemplateChild::default(),
+                page_title: TemplateChild::default(),
+                nav_history: TemplateChild::default(),
+                nav_startup: TemplateChild::default(),
+                nav_users: TemplateChild::default(),
+                nav_details: TemplateChild::default(),
+                history_bin: TemplateChild::default(),
+                startup_bin: TemplateChild::default(),
+                users_bin: TemplateChild::default(),
+                details_bin: TemplateChild::default(),
+                extra_pages: RefCell::new(None),
 
                 performance_page_active: Cell::new(true),
                 apps_page_active: Cell::new(false),
@@ -400,10 +439,38 @@ mod imp {
     }
 
     impl MissionCenterWindow {
+        pub(crate) fn sync_nav_rail(&self) {
+            let page = self.stack.visible_child_name().unwrap_or("".into());
+            let nav = match page.as_str() {
+                "apps-page" => &self.nav_processes,
+                "services-page" => &self.nav_services,
+                "history-page" => &self.nav_history,
+                "startup-page" => &self.nav_startup,
+                "users-page" => &self.nav_users,
+                "details-page" => &self.nav_details,
+                _ => &self.nav_performance,
+            };
+            if !nav.is_active() {
+                nav.set_active(true);
+            }
+        }
+
         fn update_active_page(&self) {
             use glib::g_critical;
 
             let visible_child_name = self.stack.visible_child_name().unwrap_or("".into());
+
+            self.sync_nav_rail();
+            let (_nav, title) = match visible_child_name.as_str() {
+                "apps-page" => (&self.nav_processes, i18n("Processes")),
+                "services-page" => (&self.nav_services, i18n("Services")),
+                "history-page" => (&self.nav_history, i18n("App history")),
+                "startup-page" => (&self.nav_startup, i18n("Startup apps")),
+                "users-page" => (&self.nav_users, i18n("Users")),
+                "details-page" => (&self.nav_details, i18n("Details")),
+                _ => (&self.nav_performance, i18n("Performance")),
+            };
+            self.page_title.set_label(&title);
 
             if visible_child_name == "performance-page" {
                 if self.performance_page_active.get() {
@@ -445,6 +512,18 @@ mod imp {
 
                 self.services_page_active.set(true);
                 self.obj().notify_services_page_active();
+            } else if visible_child_name != "performance-page" && !visible_child_name.is_empty() {
+                if self.performance_page_active.get()
+                    || self.apps_page_active.get()
+                    || self.services_page_active.get()
+                {
+                    self.performance_page_active.set(false);
+                    self.obj().notify_performance_page_active();
+                    self.apps_page_active.set(false);
+                    self.obj().notify_apps_page_active();
+                    self.services_page_active.set(false);
+                    self.obj().notify_services_page_active();
+                }
             }
 
             self.obj().notify_info_button_visible();
@@ -786,6 +865,65 @@ mod imp {
 
             self.configure_actions();
             self.configure_theme_selection();
+
+            // Win11 navigation rail: switch pages only on real clicks (set_active() from
+            // update_active_page() does not emit "clicked", so there is no feedback loop)
+            for (button, action) in [
+                (&*self.nav_processes, "win.select-tab-apps"),
+                (&*self.nav_performance, "win.select-tab-performance"),
+                (&*self.nav_services, "win.select-tab-services"),
+            ] {
+                let window = self.obj().downgrade();
+                button.connect_clicked(move |_| {
+                    if let Some(window) = window.upgrade() {
+                        let _ = WidgetExt::activate_action(&window, action, None);
+                        window.imp().sync_nav_rail();
+                    }
+                });
+            }
+
+            // the Win11 pages Mission Center does not have (App history, Startup apps, Users, Details)
+            {
+                let pages = crate::extra_pages::ExtraPages::new();
+                self.history_bin.set_child(Some(&pages.history.table.root));
+                self.startup_bin.set_child(Some(&pages.startup.table.root));
+                self.users_bin.set_child(Some(&pages.users.table.root));
+                self.details_bin.set_child(Some(&pages.details.table.root));
+                self.extra_pages.replace(Some(pages));
+
+                for (button, page) in [
+                    (&*self.nav_history, "history-page"),
+                    (&*self.nav_startup, "startup-page"),
+                    (&*self.nav_users, "users-page"),
+                    (&*self.nav_details, "details-page"),
+                ] {
+                    let window = self.obj().downgrade();
+                    button.connect_clicked(move |_| {
+                        if let Some(window) = window.upgrade() {
+                            let imp = window.imp();
+                            imp.stack.set_visible_child_name(page);
+                            imp.sync_nav_rail();
+                        }
+                    });
+                }
+            }
+
+            // Win11 Task Manager palette: switch the light colors on when the app is in light mode
+            {
+                let style_manager = adw::StyleManager::default();
+                let window = self.obj().downgrade();
+                let apply = move |sm: &adw::StyleManager| {
+                    if let Some(w) = window.upgrade() {
+                        if sm.is_dark() {
+                            w.remove_css_class("tm-light");
+                        } else {
+                            w.add_css_class("tm-light");
+                        }
+                    }
+                };
+                apply(&style_manager);
+                style_manager.connect_dark_notify(apply);
+            }
 
             idle_add_local_once({
                 let this = self.obj().downgrade();
@@ -1243,6 +1381,10 @@ impl MissionCenterWindow {
             return true;
         }
 
+        if let Some(pages) = this.extra_pages.borrow().as_ref() {
+            let visible = this.stack.visible_child_name().unwrap_or_default();
+            pages.update(readings, visible.as_str());
+        }
         result &= this.performance_page.update_readings(readings);
         result &= this.apps_page.update_readings(readings);
         result &= this.update_services(readings);

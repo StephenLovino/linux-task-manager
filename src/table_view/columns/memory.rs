@@ -51,4 +51,5 @@ pub fn label_formatter(label: &LabelCell, value: glib::Value) {
     let memory_usage = value.get::<u64>().unwrap() as f32;
     label.set_label(crate::to_human_readable_nice(memory_usage, &DataType::MemoryBytes).as_str());
     set_label_zero(label, memory_usage);
+    super::set_heat(label, memory_usage, [52428800., 209715200., 524288000., 1073741824., 2147483648.]);
 }

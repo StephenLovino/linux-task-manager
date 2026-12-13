@@ -23,20 +23,280 @@ using Adw 1;
 template $MissionCenterWindow: Adw.ApplicationWindow {
     width-request: 360;
     height-request: 400;
-    default-width: 800;
-    default-height: 480;
+    default-width: 1100;
+    default-height: 720;
     title: "Mission Center";
     summary-mode: bind performance_page.summary-mode;
     collapse-threshold: 1000;
 
     Adw.Breakpoint breakpoint {}
 
-    content: Adw.OverlaySplitView split_view {
+    content: Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar titlebar {
+        styles [
+          "tm-titlebar",
+        ]
+
+        [start]
+        Box {
+          spacing: 14;
+          margin-start: 10;
+
+          Image {
+            icon-name: "io.missioncenter.MissionCenter";
+            pixel-size: 16;
+          }
+
+          Label {
+            styles [
+              "tm-app-title",
+            ]
+
+            label: _("Task Manager");
+          }
+        }
+
+        title-widget: Adw.Bin {};
+      }
+
+      content: Box {
+      orientation: horizontal;
+
+      Box nav_rail {
+          styles [
+            "tm-nav",
+          ]
+
+          orientation: vertical;
+          spacing: 4;
+          margin-start: 4;
+          margin-end: 4;
+          margin-bottom: 6;
+
+          ToggleButton nav_menu {
+            styles [
+              "tm-nav-item",
+              "tm-hamburger",
+            ]
+
+            halign: start;
+            icon-name: "open-menu-symbolic";
+            tooltip-text: _("Expand or collapse the navigation");
+            margin-bottom: 4;
+          }
+
+          ToggleButton nav_processes {
+            styles [
+              "tm-nav-item",
+            ]
+
+            tooltip-text: _("Processes");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "view-grid-symbolic";
+              }
+
+              Label {
+                label: _("Processes");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
+          ToggleButton nav_performance {
+            styles [
+              "tm-nav-item",
+            ]
+
+            group: nav_processes;
+            tooltip-text: _("Performance");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "speedometer-symbolic";
+              }
+
+              Label {
+                label: _("Performance");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
+          ToggleButton nav_history {
+            styles [
+              "tm-nav-item",
+            ]
+
+            group: nav_processes;
+            tooltip-text: _("App history");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "document-open-recent-symbolic";
+              }
+
+              Label {
+                label: _("App history");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
+          ToggleButton nav_startup {
+            styles [
+              "tm-nav-item",
+            ]
+
+            group: nav_processes;
+            tooltip-text: _("Startup apps");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "system-run-symbolic";
+              }
+
+              Label {
+                label: _("Startup apps");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
+          ToggleButton nav_users {
+            styles [
+              "tm-nav-item",
+            ]
+
+            group: nav_processes;
+            tooltip-text: _("Users");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "system-users-symbolic";
+              }
+
+              Label {
+                label: _("Users");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
+          ToggleButton nav_details {
+            styles [
+              "tm-nav-item",
+            ]
+
+            group: nav_processes;
+            tooltip-text: _("Details");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "view-list-symbolic";
+              }
+
+              Label {
+                label: _("Details");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
+          ToggleButton nav_services {
+            styles [
+              "tm-nav-item",
+            ]
+
+            group: nav_processes;
+            tooltip-text: _("Services");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "emblem-system-symbolic";
+              }
+
+              Label {
+                label: _("Services");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
+          Box {
+            vexpand: true;
+          }
+
+          Button nav_settings {
+            styles [
+              "tm-nav-item",
+            ]
+
+            action-name: "app.preferences";
+            tooltip-text: _("Settings");
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "preferences-system-symbolic";
+              }
+
+              Label {
+                label: _("Settings");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+      }
+
+      Adw.OverlaySplitView split_view {
+        styles [
+          "tm-panel",
+        ]
+
+        hexpand: true;
         show-sidebar: bind toggle_sidebar_button.active bidirectional;
 
         sidebar: Adw.ToolbarView {
             [top]
             Adw.HeaderBar {
+                show-start-title-buttons: false;
+                show-end-title-buttons: false;
+
+                [start]
+                Label {
+                    styles [
+                        "tm-page-title",
+                    ]
+
+                    label: _("Performance");
+                }
+
                 [start]
                 Box {
                     visible: bind toggle_sidebar_edit_mode_button.active;
@@ -57,9 +317,7 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
                     }
                 }
 
-                title-widget: Adw.WindowTitle {
-                    title: _("Devices");
-                };
+                title-widget: Adw.Bin {};
 
                 [end]
                 ToggleButton toggle_sidebar_edit_mode_button {
@@ -103,9 +361,13 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
         content: Adw.ToolbarView window_content {
             [top]
             Adw.HeaderBar header_bar {
+                show-start-title-buttons: false;
+                show-end-title-buttons: false;
+
                 [start]
                 Box {
                     spacing: 8;
+                    visible: false;
 
                     ToggleButton toggle_sidebar_button {
                         action-name: "win.toggle-sidebar";
@@ -120,17 +382,33 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
                     }
                 }
 
+                centering-policy: loose;
+
                 title-widget: Stack header_stack {
+                    hexpand: true;
+                    halign: fill;
                     transition-type: crossfade;
                     hhomogeneous: false;
 
                     StackPage {
                         name: "view-switcher";
 
-                        child: Adw.ViewSwitcher header_tabs {
-                            halign: center;
-                            policy: wide;
-                            stack: stack;
+                        child: Box {
+                            Label page_title {
+                                styles [
+                                    "tm-page-title",
+                                ]
+
+                                label: _("Performance");
+                                halign: start;
+                                hexpand: true;
+                                visible: bind split_view.show-sidebar inverted;
+                            }
+
+                            Adw.ViewSwitcher header_tabs {
+                                visible: false;
+                                stack: stack;
+                            }
                         };
                     }
 
@@ -175,7 +453,11 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
                     }
 
                     MenuButton menu_button {
-                        icon-name: "open-menu-symbolic";
+                        styles [
+                            "flat",
+                        ]
+
+                        icon-name: "view-more-horizontal-symbolic";
                         tooltip-text: _("Main Menu");
                         menu-model: primary_menu;
                         primary: true;
@@ -211,6 +493,38 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
                         child: $AppsPage apps_page {};
                     }
 
+                    Adw.ViewStackPage {
+                        name: "history-page";
+                        icon-name: "document-open-recent-symbolic";
+                        title: _("App history");
+
+                        child: Adw.Bin history_bin {};
+                    }
+
+                    Adw.ViewStackPage {
+                        name: "startup-page";
+                        icon-name: "system-run-symbolic";
+                        title: _("Startup apps");
+
+                        child: Adw.Bin startup_bin {};
+                    }
+
+                    Adw.ViewStackPage {
+                        name: "users-page";
+                        icon-name: "system-users-symbolic";
+                        title: _("Users");
+
+                        child: Adw.Bin users_bin {};
+                    }
+
+                    Adw.ViewStackPage {
+                        name: "details-page";
+                        icon-name: "view-list-symbolic";
+                        title: _("Details");
+
+                        child: Adw.Bin details_bin {};
+                    }
+
                     Adw.ViewStackPage services_stack_page {
                         name: "services-page";
                         icon-name: "system-run-symbolic";
@@ -226,6 +540,8 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
                 stack: stack;
             }
         };
+      }
+      };
     };
 }
 

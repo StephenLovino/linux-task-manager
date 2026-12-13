@@ -55,4 +55,5 @@ pub fn label_formatter(label: &LabelCell, value: glib::Value) {
     let _ = write!(&mut buffer, "{}%", cpu_usage.round() as u32);
     label.set_label(buffer.as_str());
     set_label_zero(label, cpu_usage);
+    super::set_heat(label, cpu_usage, [1., 10., 25., 50., 75.]);
 }

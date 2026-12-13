@@ -54,4 +54,5 @@ pub fn label_formatter(label: &LabelCell, value: glib::Value) {
         &DataType::DriveBytesPerSecond,
     ));
     set_label_zero(label, disk_usage);
+    super::set_heat(label, disk_usage, [104857., 1048576., 10485760., 52428800., 104857600.]);
 }

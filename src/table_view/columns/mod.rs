@@ -284,6 +284,37 @@ fn sort_order(column_view: &gtk::ColumnView) -> gtk::SortType {
         .unwrap_or(gtk::SortType::Ascending)
 }
 
+/// Windows 11 Task Manager-style heat map: tint the cell by how busy the value is.
+/// `steps` are the 5 thresholds between the 6 levels.
+pub fn set_heat(label: &LabelCell, value: f32, steps: [f32; 5]) {
+    const CLASSES: [&str; 6] = [
+        "tm-heat-0",
+        "tm-heat-1",
+        "tm-heat-2",
+        "tm-heat-3",
+        "tm-heat-4",
+        "tm-heat-5",
+    ];
+    let level = steps.iter().filter(|&&s| value >= s).count();
+    // the value label sits inside a tree expander inside the column cell: tint the whole cell
+    let mut target: gtk::Widget = label.clone().upcast::<gtk::Widget>();
+    let mut cur = label.parent();
+    for _ in 0..4 {
+        let Some(w) = cur else { break };
+        if w.css_name() == "cell" {
+            target = w;
+            break;
+        }
+        cur = w.parent();
+    }
+    for c in CLASSES {
+        if c != CLASSES[level] {
+            target.remove_css_class(c);
+        }
+    }
+    target.add_css_class(CLASSES[level]);
+}
+
 pub fn set_label_zero(label: &LabelCell, usage: f32) {
     if get_hide_is_zero() && usage.abs() == 0.0 {
         label.set_opacity(IS_ZERO_OPACITY)

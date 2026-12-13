@@ -85,17 +85,17 @@ mod imp {
     use super::*;
 
     // GNOME color palette: Blue 4
-    const CPU_BASE_COLOR: [u8; 3] = [0x1c, 0x71, 0xd8];
+    const CPU_BASE_COLOR: [u8; 3] = [0x37, 0xb0, 0xd9]; // Win11 Task Manager
     // GNOME color palette: Blue 2
-    const MEMORY_BASE_COLOR: [u8; 3] = [0x62, 0xa0, 0xea];
+    const MEMORY_BASE_COLOR: [u8; 3] = [0x5c, 0x9e, 0xfa]; // Win11 Task Manager
     // GNOME color palette: Orange 2
-    const DISK_BASE_COLOR: [u8; 3] = [0x26, 0xa2, 0x69];
+    const DISK_BASE_COLOR: [u8; 3] = [0x84, 0xc7, 0x18]; // Win11 Task Manager
     // GNOME color palette: Purple 1
-    const NETWORK_BASE_COLOR: [u8; 3] = [0xdc, 0x8a, 0xdd];
+    const NETWORK_BASE_COLOR: [u8; 3] = [0xf5, 0x62, 0x8e]; // Win11 Task Manager
     // GNOME color palette: Purple 4
     const FAN_BASE_COLOR: [u8; 3] = [0x81, 0x3d, 0x9c];
     // GNOME color palette: Red 1
-    const GPU_BASE_COLOR: [u8; 3] = [0xf6, 0x61, 0x51];
+    const GPU_BASE_COLOR: [u8; 3] = [0xde, 0x68, 0xf2]; // Win11 Task Manager
     // GNOME color palette: Green 2
     const BATTERY_BASE_COLOR: [u8; 3] = [0x57, 0xe3, 0x89];
 
