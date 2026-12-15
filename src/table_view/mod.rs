@@ -874,7 +874,13 @@ mod imp {
             let memory_used = mem_total.saturating_sub(mem_avail);
             let memory_usage = memory_used as f32 * 100. / mem_total as f32;
             let memory_usage = memory_usage.round() as u32;
-            let _ = write!(&mut buffer, "{}\n{}%", i18n("Memory"), memory_usage);
+            let _ = write!(
+                &mut buffer,
+                "{}\n{}% · {}",
+                i18n("Memory"),
+                memory_usage,
+                crate::to_human_readable_nice(memory_used as f32, &DataType::MemoryBytes)
+            );
             self.memory_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
 
             buffer.clear();
@@ -890,12 +896,17 @@ mod imp {
 
             buffer.clear();
             if readings.mem_info.swap_total != 0 {
+                let swap_used = readings
+                    .mem_info
+                    .swap_total
+                    .saturating_sub(readings.mem_info.swap_free);
                 let _ = write!(
                     &mut buffer,
-                    "{}\n{:.0}%",
+                    "{}\n{:.0}% · {}",
                     i18n("Swap"),
                     100. - (readings.mem_info.swap_free as f64 * 100.)
-                        / (readings.mem_info.swap_total as f64)
+                        / (readings.mem_info.swap_total as f64),
+                    crate::to_human_readable_nice(swap_used as f32, &DataType::MemoryBytes)
                 );
             } else {
                 let _ = write!(&mut buffer, "{}\n0%", i18n("Swap"));
@@ -942,7 +953,13 @@ mod imp {
                 buffer.clear();
                 let gpu_mem_usage = sum_mem_used * 100. / sum_mem_total;
                 let gpu_mem_usage = gpu_mem_usage.round() as u32;
-                let _ = write!(&mut buffer, "{}\n{}%", i18n("GPU Memory"), gpu_mem_usage);
+                let _ = write!(
+                    &mut buffer,
+                    "{}\n{}% · {}",
+                    i18n("GPU Memory"),
+                    gpu_mem_usage,
+                    crate::to_human_readable_nice(sum_mem_used, &DataType::MemoryBytes)
+                );
                 self.gpu_memory_column.set_title(Some(win11_title(buffer.as_str()).as_str()));
             }
         }
