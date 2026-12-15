@@ -2,6 +2,11 @@
 
 A Windows 11 Task Manager-style system monitor for Linux (GTK 4 / libadwaita).
 
+> **Built on [Mission Center](https://gitlab.com/mission-center-devs/mission-center)** by the Mission Center
+> Developers. This is a fork, not a from-scratch app: most of the monitoring code is their work. This fork
+> adds the Windows 11 look and some extra pages ([what changed](#based-on-mission-center)). If you don't need
+> the Windows layout, use the original: it's great. Same license, GPL-3.0-or-later.
+
 ![GPU performance](screenshots/gpu.png)
 
 ## Features
@@ -14,6 +19,7 @@ A Windows 11 Task Manager-style system monitor for Linux (GTK 4 / libadwaita).
 - **Users:** resource use for each account
 - **Details:** a flat list of every process, with PID, status, owner, threads and command line, plus End task
 - **Services:** systemd services with start, stop and restart
+- **Local AI (optional):** speed, context and memory use of a local model, with buttons to load, switch and stop models. It talks to a small model router on my own PC (`127.0.0.1:8092`) that isn't published, so for now the page stays hidden for everyone else.
 
 | Processes | Startup apps | Users |
 |---|---|---|
@@ -46,6 +52,8 @@ Changes in this fork:
 
 - Windows 11 Task Manager-style user interface
 - New App history, Startup apps, Users and Details pages
+- New Local AI page, hidden unless a local model router is running
+- Processes: background processes in one flat list, memory counted as private memory only, and all of an app's processes counted under the app
 - The data collector reports each process's owner
 - Fix: some SATA SSDs report their remaining life in SMART attribute 231, which was shown as a temperature (for example 97 °C for 97% life left). Attribute 194 is used instead when 231 is clearly not a temperature.
 
