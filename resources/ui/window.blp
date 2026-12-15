@@ -246,6 +246,30 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
             };
           }
 
+          ToggleButton nav_ai {
+            styles [
+              "tm-nav-item",
+            ]
+
+            group: nav_processes;
+            tooltip-text: _("Local AI");
+            visible: false;
+
+            child: Box {
+              spacing: 16;
+
+              Image {
+                icon-name: "applications-science-symbolic";
+              }
+
+              Label {
+                label: _("Local AI");
+                xalign: 0;
+                visible: bind nav_menu.active inverted;
+              }
+            };
+          }
+
           Box {
             vexpand: true;
           }
@@ -531,6 +555,14 @@ template $MissionCenterWindow: Adw.ApplicationWindow {
                         title: _("Services");
 
                         child: $ServicesPage services_page {};
+                    }
+
+                    Adw.ViewStackPage {
+                        name: "ai-page";
+                        icon-name: "applications-science-symbolic";
+                        title: _("Local AI");
+
+                        child: Adw.Bin ai_bin {};
                     }
                 }
             };

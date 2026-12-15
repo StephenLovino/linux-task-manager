@@ -41,6 +41,7 @@ mod about_system_dialog;
 mod application;
 mod apps_page;
 mod extra_pages;
+mod ai_page;
 mod first_run_dialog;
 mod i18n;
 mod magpie_client;

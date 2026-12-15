@@ -328,6 +328,8 @@ mod imp {
         #[template_child]
         pub nav_details: TemplateChild<gtk::ToggleButton>,
         #[template_child]
+        pub nav_ai: TemplateChild<gtk::ToggleButton>,
+        #[template_child]
         pub history_bin: TemplateChild<adw::Bin>,
         #[template_child]
         pub startup_bin: TemplateChild<adw::Bin>,
@@ -335,7 +337,10 @@ mod imp {
         pub users_bin: TemplateChild<adw::Bin>,
         #[template_child]
         pub details_bin: TemplateChild<adw::Bin>,
+        #[template_child]
+        pub ai_bin: TemplateChild<adw::Bin>,
         pub extra_pages: RefCell<Option<crate::extra_pages::ExtraPages>>,
+        pub ai_page: RefCell<Option<std::rc::Rc<crate::ai_page::AiPage>>>,
 
         #[property(get)]
         performance_page_active: Cell<bool>,
@@ -397,11 +402,14 @@ mod imp {
                 nav_startup: TemplateChild::default(),
                 nav_users: TemplateChild::default(),
                 nav_details: TemplateChild::default(),
+                nav_ai: TemplateChild::default(),
                 history_bin: TemplateChild::default(),
                 startup_bin: TemplateChild::default(),
                 users_bin: TemplateChild::default(),
                 details_bin: TemplateChild::default(),
+                ai_bin: TemplateChild::default(),
                 extra_pages: RefCell::new(None),
+                ai_page: RefCell::new(None),
 
                 performance_page_active: Cell::new(true),
                 apps_page_active: Cell::new(false),
@@ -448,6 +456,7 @@ mod imp {
                 "startup-page" => &self.nav_startup,
                 "users-page" => &self.nav_users,
                 "details-page" => &self.nav_details,
+                "ai-page" => &self.nav_ai,
                 _ => &self.nav_performance,
             };
             if !nav.is_active() {
@@ -468,6 +477,7 @@ mod imp {
                 "startup-page" => (&self.nav_startup, i18n("Startup apps")),
                 "users-page" => (&self.nav_users, i18n("Users")),
                 "details-page" => (&self.nav_details, i18n("Details")),
+                "ai-page" => (&self.nav_ai, i18n("Local AI")),
                 _ => (&self.nav_performance, i18n("Performance")),
             };
             self.page_title.set_label(&title);
@@ -891,11 +901,17 @@ mod imp {
                 self.details_bin.set_child(Some(&pages.details.table.root));
                 self.extra_pages.replace(Some(pages));
 
+                let ai = crate::ai_page::AiPage::new();
+                self.ai_bin.set_child(Some(&ai.root));
+                ai.nav_button.replace(Some(self.nav_ai.clone().upcast()));
+                self.ai_page.replace(Some(ai));
+
                 for (button, page) in [
                     (&*self.nav_history, "history-page"),
                     (&*self.nav_startup, "startup-page"),
                     (&*self.nav_users, "users-page"),
                     (&*self.nav_details, "details-page"),
+                    (&*self.nav_ai, "ai-page"),
                 ] {
                     let window = self.obj().downgrade();
                     button.connect_clicked(move |_| {
@@ -1382,6 +1398,9 @@ impl MissionCenterWindow {
             let visible = this.stack.visible_child_name().unwrap_or_default();
             pages.update(readings, visible.as_str());
         }
+        if let Some(ai) = this.ai_page.borrow().as_ref() {
+            ai.update(readings);
+        }
         result &= this.performance_page.update_readings(readings);
         result &= this.apps_page.update_readings(readings);
         result &= this.update_services(readings);
@@ -1429,6 +1448,9 @@ impl MissionCenterWindow {
         );
 
         result &= this.performance_page.update_animations(ticks);
+        if let Some(ai) = this.ai_page.borrow().as_ref() {
+            ai.update_animation(ticks);
+        }
 
         result
     }
